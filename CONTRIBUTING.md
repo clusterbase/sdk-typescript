@@ -1,5 +1,7 @@
 # Developing the TypeScript SDK
 
+Open issues and pull requests in this public repository. Maintainers integrate accepted changes into Clusterbase Infra and sync the SDK source back here.
+
 ## Development and qualification
 
 ```sh
