@@ -1,0 +1,116 @@
+import { commands, files } from "./guest.js";
+import { setTimeout as delay } from "node:timers/promises";
+import { SandboxError } from "./errors.js";
+import type { Outcome } from "./errors.js";
+import { SandboxTransport } from "../transport/sandbox-rpc.js";
+import { budget } from "../transport/deadline.js";
+import { SandboxService } from "../generated/sandbox_pb.js";
+import type { Sandbox as WireSandbox } from "../generated/sandbox_pb.js";
+import { observation } from "./observation.js";
+import type { RequestOptions } from "../transport/options.js";
+import type { SandboxRecord, LaunchResult } from "./types.js";
+
+export class Sandbox {
+  readonly commands: ReturnType<typeof commands>;
+  readonly files: ReturnType<typeof files>;
+  readonly #transport: SandboxTransport;
+  readonly #id: string;
+  /** Original response, including any request-scoped launch metadata. Never replaced by polling. */
+  readonly initial: Readonly<SandboxRecord>;
+  /** True only when this handle came from a pending create acknowledgement. */
+  readonly creationPending: boolean;
+  readonly launch: LaunchResult | undefined;
+
+  private constructor(
+    transport: SandboxTransport,
+    record: SandboxRecord,
+    creationPending: boolean,
+    launch?: LaunchResult,
+  ) {
+    this.#transport = transport;
+    this.#id = record.id;
+    this.commands = commands(transport, record.id);
+    this.files = files(transport, record.id);
+    this.initial = Object.freeze(record);
+    this.creationPending = creationPending;
+    this.launch = launch;
+  }
+
+  /** @internal */
+  static fromResponse(
+    transport: SandboxTransport,
+    value: WireSandbox | undefined,
+    creationPending = false,
+    expectedId?: string,
+    outcome: Outcome = "read_only",
+    launch?: LaunchResult,
+  ): Sandbox {
+    return new Sandbox(
+      transport,
+      observation(value, transport.organizationId, expectedId, outcome),
+      creationPending,
+      launch,
+    );
+  }
+
+  get id(): string {
+    return this.#id;
+  }
+
+  async get(options: RequestOptions = {}): Promise<SandboxRecord> {
+    const result = await this.#transport.request(
+      SandboxService.method.getSandbox,
+      { sandboxId: this.id },
+      options,
+      false,
+      this.id,
+    );
+    return observation(result.sandbox, this.initial.organizationId, this.id);
+  }
+
+  /** Returns observed teardown state; destroying is not completed deletion. */
+  async delete(options: RequestOptions = {}): Promise<SandboxRecord> {
+    const result = await this.#transport.request(
+      SandboxService.method.deleteSandbox,
+      { sandboxId: this.id },
+      { timeoutMs: 120_000, ...options },
+      true,
+      this.id,
+    );
+    return observation(
+      result.sandbox,
+      this.initial.organizationId,
+      this.id,
+      "unknown",
+    );
+  }
+
+  /** Waits for lifecycle state only. Does not prove app readiness or replay creation. */
+  async waitUntilRunning(options: RequestOptions = {}): Promise<SandboxRecord> {
+    const deadline = budget(options, 120_000);
+    let last: SandboxRecord = this.initial;
+    try {
+      while (true) {
+        last = await this.get({ signal: deadline.signal });
+        if (last.status === "running") return last;
+        if (last.status !== "creating")
+          throw new SandboxError("terminal_state", {
+            sandboxId: this.id,
+            outcome: "read_only",
+          });
+        await delay(250, undefined, { signal: deadline.signal });
+      }
+    } catch (cause) {
+      const error = deadline.signal.aborted
+        ? new SandboxError(options.signal?.aborted ? "cancelled" : "timeout", {
+            sandboxId: this.id,
+            outcome: "read_only",
+          })
+        : cause;
+      if (error instanceof SandboxError) error.lastObservation = last;
+      throw error;
+    } finally {
+      deadline.close();
+    }
+  }
+}

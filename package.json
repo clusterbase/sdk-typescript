@@ -1,0 +1,50 @@
+{
+  "name": "@clusterbase/sdk",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "TypeScript SDK for Cluster services",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples/lifecycle.mjs",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepack": "npm run check",
+    "check:tarball": "node scripts/check-tarball.mjs",
+    "build": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\" && tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-timeout=10000 test/*.test.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check && prettier --check src test scripts examples README.md package.json tsconfig.json && npm test && node scripts/check-package.mjs",
+    "test:staging": "npm run build && node test/staging.mjs"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "1.75.0",
+    "@bufbuild/protoc-gen-es": "2.14.0",
+    "@types/node": "22.20.5",
+    "google-proto-files": "6.1.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.14.0",
+    "@grpc/grpc-js": "1.14.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clusterbase/sdk-typescript.git"
+  }
+}

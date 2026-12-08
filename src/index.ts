@@ -1,0 +1,23 @@
+import { SandboxError } from "./sandbox/errors.js";
+import { SandboxServiceClient } from "./sandbox/client.js";
+import { SandboxTransport } from "./transport/sandbox-rpc.js";
+import type { ClientOptions } from "./transport/options.js";
+
+export class SandboxClient extends SandboxServiceClient {
+  constructor(options: ClientOptions) {
+    if ("endpoint" in options) throw new SandboxError("invalid_options");
+    super(new SandboxTransport(options, "https://api.clusterbase.dev"));
+  }
+}
+export { Sandbox } from "./sandbox/handle.js";
+export { SandboxError };
+export type { Outcome } from "./sandbox/errors.js";
+export type { ClientOptions, RequestOptions } from "./transport/options.js";
+export type {
+  CreateOptions,
+  Template,
+  SandboxRecord,
+  SandboxStatus,
+  LaunchResult,
+} from "./sandbox/types.js";
+export type { CommandOptions } from "./sandbox/guest.js";

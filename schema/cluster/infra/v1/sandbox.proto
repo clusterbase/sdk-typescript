@@ -1,0 +1,269 @@
+syntax = "proto3";
+package cluster.infra.v1;
+
+// Public Sandbox product API. Authorization uses bearer metadata, never identity
+// supplied in messages. No RPC automatically retries mutations or execution.
+// A cancelled/lost reply does not establish rollback. Private AgentGateway and
+// node/guest APIs are not part of this contract. Native gRPC is not gRPC-Web.
+service SandboxService {
+  rpc CreateSandbox(CreateSandboxRequest) returns (CreateSandboxResponse);
+  rpc GetSandbox(GetSandboxRequest) returns (GetSandboxResponse);
+  rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesResponse);
+  rpc DeleteSandbox(DeleteSandboxRequest) returns (DeleteSandboxResponse);
+  rpc RetainSandbox(RetainSandboxRequest) returns (RetainSandboxResponse);
+  rpc ExecuteSandbox(ExecuteSandboxRequest) returns (ExecuteSandboxResponse);
+  rpc ListSandboxFiles(ListSandboxFilesRequest) returns (ListSandboxFilesResponse);
+  rpc DownloadSandboxFile(DownloadSandboxFileRequest) returns (DownloadSandboxFileResponse);
+  rpc UploadSandboxFile(UploadSandboxFileRequest) returns (UploadSandboxFileResponse);
+  rpc ReadSandboxFile(ReadSandboxFileRequest) returns (ReadSandboxFileResponse);
+  rpc CreateSandboxPortAccess(CreateSandboxPortAccessRequest) returns (CreateSandboxPortAccessResponse);
+  rpc AcquireSandboxControl(AcquireSandboxControlRequest) returns (AcquireSandboxControlResponse);
+  rpc RenewSandboxControl(RenewSandboxControlRequest) returns (RenewSandboxControlResponse);
+  rpc ReleaseSandboxControl(ReleaseSandboxControlRequest) returns (ReleaseSandboxControlResponse);
+}
+enum SandboxStatus {
+  SANDBOX_STATUS_UNSPECIFIED = 0;
+  SANDBOX_STATUS_CREATING = 1;
+  SANDBOX_STATUS_RUNNING = 2;
+  SANDBOX_STATUS_DESTROYING = 3;
+  SANDBOX_STATUS_DELETED = 4;
+  SANDBOX_STATUS_FAILED = 5;
+}
+message Sandbox {
+  string id = 1;
+  string organization_id = 2;
+  string template_build_id = 3;
+  SandboxStatus status = 4;
+  int64 generation = 5;
+  // RFC3339 timestamps. Absence means persistent, not an empty timestamp.
+  optional string expires_at = 6;
+  string created_at = 7;
+  string updated_at = 8;
+  repeated SandboxPublicService services = 9;
+  // The immutable environment selected at admission, preserved across resume.
+  optional string environment_revision_id = 10;
+  SandboxWorkspaceSync workspace_sync = 11;
+}
+// Aggregate progress from the guest. Ready requires a running Sandbox.
+message SandboxWorkspaceSync {
+  string phase = 1;
+  uint64 total_files = 2;
+  uint64 verified_files = 3;
+  uint64 total_bytes = 4;
+  uint64 verified_bytes = 5;
+  uint64 elapsed_ms = 6;
+  optional string code = 7;
+  optional uint64 required_bytes = 8;
+  optional uint64 available_bytes = 9;
+  optional uint64 required_inodes = 10;
+  optional uint64 available_inodes = 11;
+  optional uint32 http_status = 12;
+  optional int64 file_bytes = 13;
+}
+message SandboxPreparingWorkspace {
+  Sandbox sandbox = 1;
+  // Completed checkout and file-input receipts. The workspace path is withheld until ready.
+  SandboxLaunchResult launch = 2;
+}
+message SandboxPublicService {
+  string name = 1;
+  string protocol = 2;
+  string url = 3;
+}
+message SandboxNamedTemplate {
+  string name = 1;
+  string expected_build_id = 2;
+}
+message SandboxRepository {
+  string url = 1;
+  string branch = 2;
+  string checkout_sha = 3;
+  string path = 4;
+}
+message SandboxInstallation {
+  int64 installation_id = 1;
+  repeated string repositories = 2;
+}
+message SandboxInputGrant {
+  string file_id = 1;
+  string body = 2;
+  string expiry = 3;
+  string signature = 4;
+}
+message CreateSandboxRequest {
+  string organization_id = 1;
+  oneof template {
+    string system_template_id = 2;
+    SandboxNamedTemplate named_template = 3;
+    // Launch the published image; never resolve the current template definition.
+    string environment_revision_id = 13;
+  }
+  // 60..86400; zero persistence is allowed only for eligible system templates.
+  optional int64 ttl_seconds = 4;
+  string runtime_profile = 5;
+  bool ccp_credentials = 6;
+  repeated SandboxRepository git_repos = 7;
+  map<string, string> env = 8;
+  SandboxInstallation github_installation = 9;
+  string folder_id = 10;
+  repeated string file_ids = 11;
+  repeated SandboxInputGrant input_grants = 12;
+  // Reject a system-image rollout after confirmation, before sandbox admission.
+  optional string expected_system_build_id = 14;
+}
+message SandboxRepositoryResult {
+  string url = 1;
+  optional string branch = 2;
+  optional string checkout_sha = 3;
+  optional string path = 4;
+  optional string warning = 5;
+}
+message SandboxLaunchResult {
+  repeated SandboxRepositoryResult cloned_repos = 1;
+  optional string workspace_path = 2;
+  optional string workspace_warning = 3;
+  repeated string input_file_paths = 4;
+}
+message SandboxReady {
+  Sandbox sandbox = 1;
+  SandboxLaunchResult launch = 2;
+}
+message CreateSandboxResponse {
+  // Pending always retains the stable cleanup ID. GET does not reconstruct
+  // create-only launch metadata after a pending response.
+  oneof outcome {
+    Sandbox pending = 1;
+    SandboxReady ready = 2;
+    SandboxPreparingWorkspace preparing_workspace = 3;
+  }
+}
+message GetSandboxRequest {
+  string sandbox_id = 1;
+}
+message GetSandboxResponse {
+  Sandbox sandbox = 1;
+}
+message ListSandboxesRequest {
+  string organization_id = 1;
+  uint32 page_size = 2;
+  string page_token = 3;
+}
+message ListSandboxesResponse {
+  repeated Sandbox sandboxes = 1;
+  string next_page_token = 2;
+}
+message DeleteSandboxRequest {
+  string sandbox_id = 1;
+}
+// Acceptance is not completed teardown: observe the returned lifecycle state.
+message DeleteSandboxResponse {
+  Sandbox sandbox = 1;
+}
+message RetainSandboxRequest {
+  string sandbox_id = 1;
+}
+message RetainSandboxResponse {
+  Sandbox sandbox = 1;
+}
+// Buffered foreground execution only. Nonzero exit is a successful RPC result.
+message ExecuteSandboxRequest {
+  string sandbox_id = 1;
+  string command = 2;
+  repeated string args = 3;
+  string working_dir = 4;
+  optional int64 timeout_seconds = 5;
+}
+message ExecuteSandboxResponse {
+  string stdout = 1;
+  string stderr = 2;
+  int32 exit_code = 3;
+  string error = 4;
+  bool timeout = 5;
+  string duration = 6;
+}
+message ListSandboxFilesRequest {
+  string sandbox_id = 1;
+  string path = 2;
+}
+message SandboxWorkspaceEntry {
+  string name = 1;
+  string path = 2;
+  string kind = 3;
+  uint64 size = 4;
+}
+message ListSandboxFilesResponse {
+  string path = 1;
+  repeated SandboxWorkspaceEntry entries = 2;
+  bool truncated = 3;
+}
+message ReadSandboxFileRequest {
+  string sandbox_id = 1;
+  string path = 2;
+}
+// Confined UTF-8 workspace preview, not a general file download.
+message ReadSandboxFileResponse {
+  string path = 1;
+  string content = 2;
+  uint64 size = 3;
+  bool truncated = 4;
+}
+message CreateSandboxPortAccessRequest {
+  string sandbox_id = 1;
+  string port = 2;
+  int64 ttl_seconds = 3;
+}
+message CreateSandboxPortAccessResponse {
+  string endpoint = 1;
+  string token = 2;
+  string expires_at = 3;
+}
+message AcquireSandboxControlRequest {
+  string sandbox_id = 1;
+  string lease_id = 2;
+  string token = 3;
+  int64 ttl_seconds = 4;
+}
+message AcquireSandboxControlResponse {
+  string lease_id = 1;
+  int64 fence = 2;
+  string endpoint = 3;
+  string token = 4;
+  string expires_at = 5;
+}
+message RenewSandboxControlRequest {
+  string sandbox_id = 1;
+  string lease_id = 2;
+  int64 fence = 3;
+  int64 ttl_seconds = 4;
+}
+message RenewSandboxControlResponse {
+  string expires_at = 1;
+}
+message ReleaseSandboxControlRequest {
+  string sandbox_id = 1;
+  string lease_id = 2;
+  int64 fence = 3;
+}
+message ReleaseSandboxControlResponse {}
+// Encoded in grpc-status-details-bin. Code matches the HTTP error identifier.
+message SandboxErrorDetail {
+  string code = 1;
+}
+
+// Atomically replace or create a file under an existing workspace directory.
+// Empty files are valid. The inclusive content limit is 1048576 bytes.
+message UploadSandboxFileRequest {
+  string sandbox_id = 1;
+  string path = 2;
+  bytes content = 3;
+}
+message UploadSandboxFileResponse {}
+
+// Workspace-relative regular file. Transfers are bounded to 1 MiB.
+message DownloadSandboxFileRequest {
+  string sandbox_id = 1;
+  string path = 2;
+}
+message DownloadSandboxFileResponse {
+  bytes content = 1;
+}

@@ -1,0 +1,115 @@
+// Explicit staging-only qualification of the packaged lifecycle surface.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+import { testClient } from "./client.mjs";
+
+const endpoint = "https://api.staging.clusterbase.dev";
+function stagingToken() {
+  if (process.env.E2E_STAGING_AUTH_TOKEN)
+    return process.env.E2E_STAGING_AUTH_TOKEN;
+  const env = { ...process.env };
+  for (const key of [
+    "CCP_SESSION_TOKEN",
+    "CCP_API_URL",
+    "CCP_STORAGE_API_URL",
+    "CCP_DOMAINS_URL",
+  ])
+    delete env[key];
+  try {
+    return execFileSync(
+      "ccp",
+      ["auth", "print-access-token", "--context", "staging"],
+      {
+        env,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "ignore"],
+        timeout: 30_000,
+      },
+    ).trim();
+  } catch {
+    throw new Error(
+      "A staging user session or E2E_STAGING_AUTH_TOKEN is required",
+    );
+  }
+}
+const token = stagingToken();
+const organizationId = process.env.E2E_ORG_ID;
+const client = testClient({ endpoint, organizationId, token });
+const denied = testClient({
+  endpoint,
+  organizationId,
+  token: "invalid-test-token",
+});
+let sandbox;
+try {
+  await assert.rejects(denied.list(), (error) => error.grpcCode === 16);
+  await assert.rejects(client.connect("sbx_sdk_missing_resource"), {
+    code: "not_found",
+    grpcCode: 5,
+    outcome: "rejected",
+  });
+  sandbox = await client.create({
+    template: { system: "development" },
+    ttlSeconds: 600,
+  });
+  console.log(`Accepted staging Sandbox ${sandbox.id}`);
+  assert.equal((await sandbox.waitUntilRunning()).status, "running");
+  const result = await sandbox.commands.run("sh", [
+    "-c",
+    "echo hello > /workspace/hello.txt",
+  ]);
+  assert.equal(result.exitCode, 0);
+  assert.equal(result.timedOut, false);
+  assert.equal(result.error, "");
+  const program = "/workspace/Peter's tool";
+  const linked = await sandbox.commands.run("ln", ["-s", "/bin/echo", program]);
+  assert.equal(linked.exitCode, 0);
+  const echoed = await sandbox.commands.run(program, ["literal argument"]);
+  assert.equal(echoed.exitCode, 0);
+  assert.equal(echoed.stdout.trimEnd(), "literal argument");
+  const bytes = Uint8Array.from({ length: 1024 * 1024 }, (_, i) => i % 256);
+  await sandbox.files.upload("roundtrip.bin", bytes);
+  const reconnected = await client.connect(sandbox.id);
+  assert.deepEqual(
+    Buffer.from(await reconnected.files.download("roundtrip.bin")),
+    Buffer.from(bytes),
+  );
+  await reconnected.files.upload("roundtrip.bin", new Uint8Array());
+  assert.equal(
+    (await reconnected.files.download("roundtrip.bin")).byteLength,
+    0,
+  );
+  await assert.rejects(reconnected.files.download("../outside"), {
+    code: "invalid_path",
+  });
+  const directory = await reconnected.files.list("/workspace");
+  assert.ok(directory.entries.some((entry) => entry.name === "hello.txt"));
+  const file = await reconnected.files.read("/workspace/hello.txt");
+  assert.equal(file.truncated, false);
+  assert.equal(file.content, "hello\n");
+  assert.ok((await client.list()).some((item) => item.id === sandbox.id));
+  console.log(
+    "SDK lifecycle, execution, workspace previews and authentication checks passed",
+  );
+} finally {
+  try {
+    if (sandbox) {
+      let observed = await sandbox.delete();
+      const deadline = Date.now() + 120_000;
+      while (observed.status !== "deleted" && Date.now() < deadline) {
+        await delay(1000);
+        observed = await sandbox.get();
+      }
+      assert.equal(
+        observed.status,
+        "deleted",
+        `Cleanup incomplete for ${sandbox.id}`,
+      );
+      console.log(`Observed completed deletion for ${sandbox.id}`);
+    }
+  } finally {
+    denied.close();
+    client.close();
+  }
+}
