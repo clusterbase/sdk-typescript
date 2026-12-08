@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 const [archive] = process.argv.slice(2);
 if (!archive) throw new Error("Pass the path to the packed SDK tarball");
 
-const project = mkdtempSync(join(tmpdir(), "cluster-sdk-consumer-"));
+const project = mkdtempSync(join(tmpdir(), "clusterbase-sdk-consumer-"));
 try {
   writeFileSync(
     join(project, "package.json"),

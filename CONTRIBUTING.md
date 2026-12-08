@@ -1,0 +1,68 @@
+# Developing the TypeScript SDK
+
+## Development and qualification
+
+```sh
+npm ci --ignore-scripts
+npm run check
+```
+
+The public Sandbox schema in `schema/` comes from cluster-proto revision
+`88adf9a611ce719ee893b6a56d40dfddf5643e61`. To update the contract, copy
+the new public Sandbox schema, update the revision here, and regenerate the bindings.
+
+```sh
+npm run generate
+npm run check
+npm run test:staging
+```
+
+The staging gate uses the logged-in CCP staging context or
+`E2E_STAGING_AUTH_TOKEN` and optional `E2E_ORG_ID`. It only targets
+`api.staging.clusterbase.dev`, creates one short-lived Sandbox, validates SDK
+lifecycle and rejected authentication, and observes deletion before returning.
+It does not deploy services. Local tests use a real native gRPC server and cover
+deadlines, cancellation, identity, errors, and no replay/fallback.
+
+## Source organization
+
+One package contains the implemented service capabilities:
+
+```text
+src/
+  index.ts                 # Public package exports
+  sandbox/                 # Client, handle, observations, errors and models
+  transport/               # Request options, deadlines and Sandbox gRPC adapter
+  generated/               # Canonical protobuf bindings
+```
+
+Consumers import `SandboxClient` and its types from `@clusterbase/sdk`.
+New service capabilities, such as templates, belong beside `sandbox/` when
+implemented. Execution and file operations backed by envd belong on the Sandbox
+capability through supported authenticated APIs. A direct envd client would need
+its own supported public service contract. Transport currently includes the
+concrete Sandbox adapter; generalize only when another implemented client needs
+shared behavior.
+
+## Release
+
+From the repository root at the committed release revision, install the locked development dependencies and build the release artifact:
+
+```sh
+npm ci --ignore-scripts
+npm pack
+npm run check:tarball -- ./clusterbase-sdk-0.1.0.tgz
+```
+
+Packing runs the SDK gate. The tarball check installs the archive in a temporary consumer project and imports the public API. Use the version from `package.json` in the filename.
+
+Before publishing, qualify the production quickstart with the release artifact, including create, command execution, file access, reconnect, and observed deletion. Using the authorized public npm publisher for the `@clusterbase` scope, publish the same tested archive and verify installation from a fresh consumer project:
+
+```sh
+npm publish ./clusterbase-sdk-0.1.0.tgz --access public --registry=https://registry.npmjs.org/
+consumer=$(mktemp -d)
+cd "$consumer"
+npm init -y
+npm install --save-exact @clusterbase/sdk@0.1.0
+node --input-type=module -e 'import { SandboxClient } from "@clusterbase/sdk"; new SandboxClient({ token: "install-test" }).close();'
+```

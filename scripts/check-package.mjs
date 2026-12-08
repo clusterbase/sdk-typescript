@@ -7,19 +7,15 @@ const [packed] = JSON.parse(
   }),
 );
 const files = packed.files.map((file) => file.path);
-for (const path of [
-  "dist/index.js",
-  "dist/index.d.ts",
+const publicFiles = [
+  "docs/sandbox.md",
   "examples/lifecycle.mjs",
   "README.md",
   "package.json",
-]) {
+];
+for (const path of ["dist/index.js", "dist/index.d.ts", ...publicFiles]) {
   assert.ok(files.includes(path), `Package is missing ${path}`);
 }
 assert.ok(
-  files.every(
-    (path) =>
-      path.startsWith("dist/") ||
-      ["examples/lifecycle.mjs", "README.md", "package.json"].includes(path),
-  ),
+  files.every((path) => path.startsWith("dist/") || publicFiles.includes(path)),
 );

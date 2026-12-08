@@ -6,8 +6,8 @@ function required(name) {
   return value;
 }
 const client = new SandboxClient({
-  organizationId: process.env.CLUSTER_ORGANIZATION_ID,
-  token: required("CLUSTER_ACCESS_TOKEN"),
+  organizationId: process.env.CLUSTERBASE_ORGANIZATION_ID,
+  token: required("CLUSTERBASE_ACCESS_TOKEN"),
 });
 let sandbox;
 try {
