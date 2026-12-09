@@ -67,3 +67,5 @@ npm init -y
 npm install --save-exact @clusterbase/sdk@0.1.0
 node --input-type=module -e 'import { SandboxClient } from "@clusterbase/sdk"; new SandboxClient({ token: "install-test" }).close();'
 ```
+
+After verifying the npm install, publish GitHub Release notes for `v<version>` in this repository. Tag the public commit used to build the published tarball. Describe what developers can do with the release and include any upgrade steps.
