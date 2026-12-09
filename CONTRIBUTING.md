@@ -9,11 +9,10 @@ npm ci --ignore-scripts
 npm run check
 ```
 
-The public Sandbox schema in `schema/` comes from cluster-proto revision
-`88adf9a611ce719ee893b6a56d40dfddf5643e61`. To update the contract, copy
-the new public Sandbox schema, update the revision here, and regenerate the bindings.
+The vendored Sandbox schema tracks a tagged release of [clusterbase-proto](https://github.com/clusterbase/clusterbase-proto). To update, copy the released file into `schema/`, set the release tag in `scripts/check-schema.mjs`, and run:
 
 ```sh
+npm run check:schema
 npm run generate
 npm run check
 npm run test:staging

@@ -25,11 +25,12 @@
   },
   "scripts": {
     "prepack": "npm run check",
+    "check:schema": "node scripts/check-schema.mjs",
     "check:tarball": "node scripts/check-tarball.mjs",
     "build": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\" && tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-timeout=10000 test/*.test.mjs",
     "generate": "node scripts/generate.mjs",
-    "check": "node scripts/generate.mjs --check && prettier --check src test scripts examples docs CONTRIBUTING.md README.md package.json tsconfig.json && npm test && node scripts/check-package.mjs",
+    "check": "npm run check:schema && node scripts/generate.mjs --check && prettier --check src test scripts examples docs CONTRIBUTING.md README.md package.json tsconfig.json && npm test && node scripts/check-package.mjs",
     "test:staging": "npm run build && node test/staging.mjs"
   },
   "devDependencies": {
