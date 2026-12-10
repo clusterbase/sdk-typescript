@@ -6,16 +6,11 @@ Create sandboxes, run commands, and work with files from Node.js 22 or later.
 
 ## Get started
 
-The first npm release and production qualification are pending. To try the SDK from source:
+Install the SDK in your Node.js project:
 
 ```sh
-git clone https://github.com/clusterbase/sdk-typescript.git
-cd sdk-typescript
-npm ci --ignore-scripts
-npm run build
+npm install @clusterbase/sdk
 ```
-
-Once the package is published, install it in your own project with `npm install @clusterbase/sdk`.
 
 ## Connect
 
@@ -51,10 +46,29 @@ console.log(result.stdout);
 For the complete flow, run the lifecycle example from the cloned repository:
 
 ```sh
+git clone https://github.com/clusterbase/sdk-typescript.git
+cd sdk-typescript
+npm ci --ignore-scripts
+npm run build
 node examples/lifecycle.mjs
 ```
 
 It creates a billable development sandbox, waits for it to start, writes `hello` to a file, then reconnects by ID and reads the file back. It prints the sandbox ID and requests deletion on exit. For a multi-organization account, set `CLUSTERBASE_ORGANIZATION_ID` before running the example.
+
+## Capture a desktop and send input
+
+The [desktop example](https://github.com/clusterbase/sdk-typescript/tree/main/examples/desktop) creates a billable graphical sandbox, saves a screenshot through a view grant, sends Escape under a control lease, releases control, and requests deletion. It uses the published SDK for lifecycle and the public Sandbox HTTP API for desktop grants.
+
+With Node.js 22.12 or later and `CLUSTERBASE_ACCESS_TOKEN` set, run:
+
+```sh
+git clone https://github.com/clusterbase/sdk-typescript.git
+cd sdk-typescript/examples/desktop
+npm ci --ignore-scripts
+npm start
+```
+
+The example writes `desktop.png` in the current directory. Move an existing screenshot before running it again. Set `CLUSTERBASE_ORGANIZATION_ID` if your account belongs to multiple organizations.
 
 ## Learn more
 

@@ -1,0 +1,17 @@
+{
+  "name": "clusterbase-desktop-example",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node desktop.mjs"
+  },
+  "dependencies": {
+    "@clusterbase/sdk": "0.1.0",
+    "pngjs": "7.0.0",
+    "rfb2": "1.1.0",
+    "ws": "8.23.2"
+  }
+}
