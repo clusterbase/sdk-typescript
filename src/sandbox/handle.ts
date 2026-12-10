@@ -1,3 +1,4 @@
+import { desktop } from "./desktop.js";
 import { commands, files } from "./guest.js";
 import { setTimeout as delay } from "node:timers/promises";
 import { SandboxError } from "./errors.js";
@@ -11,6 +12,7 @@ import type { RequestOptions } from "../transport/options.js";
 import type { SandboxRecord, LaunchResult } from "./types.js";
 
 export class Sandbox {
+  readonly desktop: ReturnType<typeof desktop>;
   readonly commands: ReturnType<typeof commands>;
   readonly files: ReturnType<typeof files>;
   readonly #transport: SandboxTransport;
@@ -29,6 +31,7 @@ export class Sandbox {
   ) {
     this.#transport = transport;
     this.#id = record.id;
+    this.desktop = desktop(transport, record.id);
     this.commands = commands(transport, record.id);
     this.files = files(transport, record.id);
     this.initial = Object.freeze(record);

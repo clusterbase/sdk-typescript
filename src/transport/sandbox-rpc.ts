@@ -11,7 +11,7 @@ import {
   SandboxService,
   SandboxErrorDetailSchema,
 } from "../generated/sandbox_pb.js";
-import { SandboxError } from "../sandbox/errors.js";
+import { DesktopLeaseConflictError, SandboxError } from "../sandbox/errors.js";
 import { StatusSchema } from "../generated/status_pb.js";
 import type { Outcome } from "../sandbox/errors.js";
 import { abortable, budget, positiveTimeout } from "./deadline.js";
@@ -19,6 +19,7 @@ import { abortable, budget, positiveTimeout } from "./deadline.js";
 import type { ClientOptions, RequestOptions } from "./options.js";
 
 export class SandboxTransport {
+  readonly desktopDomain: string;
   readonly organizationId: string;
   readonly #client: Client;
   readonly #token: ClientOptions["token"];
@@ -45,6 +46,10 @@ export class SandboxTransport {
       (options.organizationId !== undefined && !options.organizationId.trim())
     )
       throw new SandboxError("invalid_options");
+    this.desktopDomain =
+      endpoint.hostname === "api.staging.clusterbase.dev"
+        ? "staging.clusterbase.dev"
+        : "clusterbase.dev";
     this.organizationId = options.organizationId ?? "";
     this.#token = options.token;
     const port =
@@ -152,7 +157,13 @@ export class SandboxTransport {
         status.OUT_OF_RANGE,
         status.UNIMPLEMENTED,
       ].includes(rpc.code);
-      throw new SandboxError(productCode(rpc), {
+      const code = productCode(rpc);
+      const ErrorType =
+        code === "control_lease_conflict" &&
+        rpc.code === status.FAILED_PRECONDITION
+          ? DesktopLeaseConflictError
+          : SandboxError;
+      throw new ErrorType(code, {
         ...context(),
         grpcCode: rpc.code,
         outcome: rejected ? "rejected" : context().outcome,

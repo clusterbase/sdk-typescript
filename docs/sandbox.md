@@ -66,6 +66,26 @@ const connected = await client.connect(sandbox.id);
 const bytes = await connected.files.download("input.bin");
 ```
 
+## Desktop access
+
+Use a sandbox created from the `desktop` system template. A view grant lets a VNC client read the screen. A control lease also lets it send keyboard and pointer input.
+
+```js
+const view = await sandbox.desktop.view();
+const lease = await sandbox.desktop.acquireControl({ ttlSeconds: 90 });
+try {
+  // Pass lease.endpoint and lease.token to your VNC client.
+  // For longer sessions, renew before expiry.
+  const renewedUntil = await lease.renew();
+} finally {
+  await lease.release();
+}
+```
+
+Both grants expose a WSS `endpoint`, a secret `token`, and the original `expiresAt` timestamp. A Node.js WebSocket client connects to `/websockify` with the `binary` subprotocol and sends the grant token in the Authorization bearer header. Keep the token out of URLs and logs.
+
+Both methods default to 60 seconds. View grants accept 1–3600 seconds and control leases accept 10–900 seconds. Renewal defaults to the TTL requested at acquisition and returns the new expiry timestamp. All four calls accept `timeoutMs` and `signal`. The SDK sends each mutation once. When the service rejects a stale fence, expired lease, or competing acquisition, it throws `DesktopLeaseConflictError`, a `SandboxError` with code `control_lease_conflict`. Acquire fresh control explicitly when needed.
+
 ## Failures and cleanup
 
 `SandboxError` exposes a stable `code`, optional numeric `grpcCode`, `outcome`,

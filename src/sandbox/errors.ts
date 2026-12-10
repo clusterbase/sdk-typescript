@@ -3,7 +3,7 @@ import type { SandboxRecord } from "./types.js";
 export type Outcome = "not_sent" | "rejected" | "unknown" | "read_only";
 
 export class SandboxError extends Error {
-  override readonly name = "SandboxError";
+  override readonly name: string = "SandboxError";
   readonly code: string;
   readonly grpcCode: number | undefined;
   readonly outcome: Outcome;
@@ -20,4 +20,8 @@ export class SandboxError extends Error {
     this.outcome = details.outcome ?? "not_sent";
     this.sandboxId = details.sandboxId;
   }
+}
+
+export class DesktopLeaseConflictError extends SandboxError {
+  override readonly name = "DesktopLeaseConflictError";
 }

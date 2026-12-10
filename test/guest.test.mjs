@@ -3,24 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import grpc from "@grpc/grpc-js";
 import { testClient } from "./client.mjs";
-import { record, server } from "./grpc-fixture.mjs";
-
-async function connected(t, handlers) {
-  const fixture = await server(t, {
-    getSandbox: (_, done) => done(null, { sandbox: record() }),
-    ...handlers,
-  });
-  const client = testClient({
-    endpoint: fixture.endpoint,
-    organizationId: "org_test",
-    token: "test-token",
-  });
-  t.after(() => client.close());
-  return {
-    sandbox: await client.connect("sbx_test"),
-    requests: fixture.requests,
-  };
-}
+import { connected, record, server } from "./grpc-fixture.mjs";
 
 test("command preserves argv, process status and the RPC output fields", async (t) => {
   const { sandbox, requests } = await connected(t, {

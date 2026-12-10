@@ -1,3 +1,4 @@
+import { testClient } from "./client.mjs";
 import grpc from "@grpc/grpc-js";
 import { StatusSchema } from "../dist/generated/status_pb.js";
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
@@ -86,4 +87,21 @@ export async function server(t, handlers = {}) {
   );
   t.after(() => service.forceShutdown());
   return { endpoint: `http://127.0.0.1:${port}`, requests };
+}
+
+export async function connected(t, handlers) {
+  const fixture = await server(t, {
+    getSandbox: (_, done) => done(null, { sandbox: record() }),
+    ...handlers,
+  });
+  const client = testClient({
+    endpoint: fixture.endpoint,
+    organizationId: "org_test",
+    token: "test-token",
+  });
+  t.after(() => client.close());
+  return {
+    sandbox: await client.connect("sbx_test"),
+    requests: fixture.requests,
+  };
 }
