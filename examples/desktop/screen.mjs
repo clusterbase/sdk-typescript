@@ -7,9 +7,6 @@ import WebSocket, { createWebSocketStream } from "ws";
 
 async function openSocket(grant, signal) {
   const endpoint = new URL(grant.endpoint);
-  if (!/^wss:\/\/sbx-[a-f0-9]{32}\.clusterbase\.dev\/$/.test(endpoint.href))
-    throw new Error("Unexpected desktop endpoint");
-
   // Only retry a rejected handshake while the new route is propagating.
   for (;;) {
     signal.throwIfAborted();

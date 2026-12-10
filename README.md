@@ -57,7 +57,7 @@ It creates a billable development sandbox, waits for it to start, writes `hello`
 
 ## Capture a desktop and send input
 
-The [desktop example](https://github.com/clusterbase/sdk-typescript/tree/main/examples/desktop) creates a billable graphical sandbox, saves a screenshot through a view grant, sends Escape under a control lease, releases control, and requests deletion. It uses the published SDK for lifecycle and the public Sandbox HTTP API for desktop grants.
+The [desktop example](https://github.com/clusterbase/sdk-typescript/tree/main/examples/desktop) creates a billable graphical sandbox, saves a screenshot through a view grant, sends Escape under a control lease, releases control, and requests deletion. Use `sandbox.desktop.view()` to watch the screen and `sandbox.desktop.acquireControl()` to request input access. The returned lease exposes `renew()` and `release()`.
 
 With Node.js 22.12 or later and `CLUSTERBASE_ACCESS_TOKEN` set, run:
 
