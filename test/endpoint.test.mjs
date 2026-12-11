@@ -62,3 +62,40 @@ test("a retired endpoint option fails before a staging caller can reach producti
     { code: "invalid_options" },
   );
 });
+
+test("public client discovers its token and explicit credentials take precedence", async (t) => {
+  const previous = process.env.CLUSTERBASE_ACCESS_TOKEN;
+  t.after(() => {
+    if (previous === undefined) delete process.env.CLUSTERBASE_ACCESS_TOKEN;
+    else process.env.CLUSTERBASE_ACCESS_TOKEN = previous;
+  });
+  process.env.CLUSTERBASE_ACCESS_TOKEN = "env-token";
+  const auth = [];
+  t.mock.method(grpc.Client.prototype, "makeUnaryRequest", (...args) => {
+    auth.push(...args[4].get("authorization"));
+    queueMicrotask(() => args.at(-1)(null, { sandboxes: [] }));
+    return { cancel() {} };
+  });
+  for (const options of [
+    undefined,
+    { token: "explicit" },
+    { token: () => "provider" },
+  ]) {
+    const client = new SandboxClient(options);
+    t.after(() => client.close());
+    await client.list();
+  }
+  assert.deepEqual(auth, [
+    "Bearer env-token",
+    "Bearer explicit",
+    "Bearer provider",
+  ]);
+  delete process.env.CLUSTERBASE_ACCESS_TOKEN;
+  const missing = new SandboxClient();
+  t.after(() => missing.close());
+  await assert.rejects(missing.list(), {
+    code: "invalid_credentials",
+    outcome: "not_sent",
+  });
+  assert.equal(auth.length, 3);
+});

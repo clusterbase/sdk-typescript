@@ -23,6 +23,8 @@ Select `{ system: 'development' }` or
 Sandboxes. Named templates reject zero TTL. No SDK default silently requests
 persistence.
 
+The public client reads `CLUSTERBASE_ACCESS_TOKEN` at construction when `token` is omitted. An explicit token or token provider takes precedence. A missing credential fails the first request with `invalid_credentials` before dispatch.
+
 Every operation accepts `{ timeoutMs, signal }`. Defaults match the service:
 10 seconds for observations, 360 seconds for create, and 120 seconds for delete
 or waiting. Budgets include token resolution. Token providers receive an
@@ -52,6 +54,8 @@ size. Both operations report truncation. Check it before treating a result as
 complete. Reading or listing workspace files can wake a paused guest through
 the normal billing check or refresh a running guest’s idle timer. A lost
 response leaves those effects uncertain.
+
+`files.writeText(path, text)` and `files.readText(path)` transfer complete workspace-relative UTF-8 files using the same 1 MiB limit and parent-directory rules as binary transfers. Reading preserves a leading BOM and replaces invalid UTF-8 with the replacement character.
 
 For binary data, pass a workspace-relative path and a Uint8Array. Each transfer
 supports 0 through 1,048,576 bytes. The parent directory must already exist.

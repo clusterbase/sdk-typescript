@@ -47,36 +47,57 @@ export function commands(transport: SandboxTransport, sandboxId: string) {
 }
 
 export function files(transport: SandboxTransport, sandboxId: string) {
+  function checkSize(bytes: number) {
+    if (bytes > 1048576)
+      throw new SandboxError("file_too_large", { sandboxId });
+  }
+
+  /** Atomically create or replace a workspace-relative file of up to 1 MiB. */
+  async function upload(
+    path: string,
+    content: Uint8Array,
+    options: RequestOptions = {},
+  ): Promise<void> {
+    checkSize(content.byteLength);
+    await transport.request(
+      SandboxService.method.uploadSandboxFile,
+      { sandboxId, path, content },
+      options,
+      true,
+      sandboxId,
+    );
+  }
+  /** Read a complete binary file of up to 1 MiB. */
+  async function download(
+    path: string,
+    options: RequestOptions = {},
+  ): Promise<Uint8Array> {
+    const result = await transport.request(
+      SandboxService.method.downloadSandboxFile,
+      { sandboxId, path },
+      options,
+      true,
+      sandboxId,
+    );
+    return result.content;
+  }
   return {
-    /** Atomically create or replace a workspace-relative file of up to 1 MiB. */
-    async upload(
+    upload,
+    download,
+    async writeText(
       path: string,
-      content: Uint8Array,
+      text: string,
       options: RequestOptions = {},
     ): Promise<void> {
-      if (content.byteLength > 1048576)
-        throw new SandboxError("file_too_large", { sandboxId });
-      await transport.request(
-        SandboxService.method.uploadSandboxFile,
-        { sandboxId, path, content },
-        options,
-        true,
-        sandboxId,
-      );
+      checkSize(Buffer.byteLength(text, "utf8"));
+      await upload(path, Buffer.from(text, "utf8"), options);
     },
-    /** Read a complete binary file of up to 1 MiB. */
-    async download(
+    async readText(
       path: string,
       options: RequestOptions = {},
-    ): Promise<Uint8Array> {
-      const result = await transport.request(
-        SandboxService.method.downloadSandboxFile,
-        { sandboxId, path },
-        options,
-        true,
-        sandboxId,
-      );
-      return result.content;
+    ): Promise<string> {
+      const content = await download(path, options);
+      return new TextDecoder("utf-8", { ignoreBOM: true }).decode(content);
     },
     async list(path: string, options: RequestOptions = {}) {
       const result = await transport.request(

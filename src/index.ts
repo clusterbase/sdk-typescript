@@ -4,9 +4,15 @@ import { SandboxTransport } from "./transport/sandbox-rpc.js";
 import type { ClientOptions } from "./transport/options.js";
 
 export class SandboxClient extends SandboxServiceClient {
-  constructor(options: ClientOptions) {
+  constructor(options: ClientOptions = {}) {
     if ("endpoint" in options) throw new SandboxError("invalid_options");
-    super(new SandboxTransport(options, "https://api.clusterbase.dev"));
+    const { token = process.env.CLUSTERBASE_ACCESS_TOKEN ?? "" } = options;
+    super(
+      new SandboxTransport(
+        { ...options, token },
+        "https://api.clusterbase.dev",
+      ),
+    );
   }
 }
 export { Sandbox } from "./sandbox/handle.js";

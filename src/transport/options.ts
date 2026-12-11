@@ -6,5 +6,6 @@ export interface RequestOptions {
 }
 export interface ClientOptions {
   organizationId?: string;
-  token: string | ((signal: AbortSignal) => string | Promise<string>);
+  /** Defaults to CLUSTERBASE_ACCESS_TOKEN when omitted. */
+  token?: string | ((signal: AbortSignal) => string | Promise<string>);
 }

@@ -12,48 +12,36 @@ Install the SDK in your Node.js project:
 npm install @clusterbase/sdk
 ```
 
-## Connect
-
-Set `CLUSTERBASE_ACCESS_TOKEN` to your Clusterbase access token. This example lists your sandboxes without creating one:
+Set `CLUSTERBASE_ACCESS_TOKEN` to your Clusterbase access token and run:
 
 ```js
 import { SandboxClient } from "@clusterbase/sdk";
 
-const token = process.env.CLUSTERBASE_ACCESS_TOKEN;
-if (!token) throw new Error("Set CLUSTERBASE_ACCESS_TOKEN");
-
-const client = new SandboxClient({ token });
+const client = new SandboxClient();
+let sandbox;
 try {
-  for (const sandbox of await client.list()) {
-    console.log(sandbox.id);
-  }
+  sandbox = await client.create({
+    template: { system: "development" },
+    ttlSeconds: 600,
+  });
+  await sandbox.waitUntilRunning();
+  await sandbox.files.writeText("hello.txt", "Hello from Clusterbase!");
+  const result = await sandbox.commands.run("cat", ["/workspace/hello.txt"]);
+  console.log(result.stdout);
+  const connected = await client.connect(sandbox.id);
+  console.log(await connected.files.readText("hello.txt"));
 } finally {
-  client.close();
+  try {
+    if (sandbox) await sandbox.delete();
+  } finally {
+    client.close();
+  }
 }
 ```
 
-A token with access to one organization is enough. If you belong to several, pass `organizationId` alongside `token`.
+This creates a billable sandbox and requests deletion on exit. A single-organization token is enough. For a multi-organization account, pass `{ organizationId }` to the constructor. Services can pass an explicit `token` string or token provider.
 
-## Run a command in a sandbox
-
-Once a sandbox is running, pass the executable and its arguments separately:
-
-```js
-const result = await sandbox.commands.run("echo", ["Hello from Clusterbase"]);
-console.log(result.stdout);
-```
-
-For the complete flow, run the lifecycle example from the cloned repository:
-
-```sh
-git clone https://github.com/clusterbase/sdk-typescript.git
-cd sdk-typescript
-npm ci --ignore-scripts
-npm run build
-node examples/lifecycle.mjs
-```
-
-It creates a billable development sandbox, waits for it to start, writes `hello` to a file, then reconnects by ID and reads the file back. It prints the sandbox ID and requests deletion on exit. For a multi-organization account, set `CLUSTERBASE_ORGANIZATION_ID` before running the example.
+The [runnable lifecycle example](examples/lifecycle.mjs) performs this round trip and checks the command result.
 
 ## Capture a desktop and send input
 

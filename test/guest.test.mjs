@@ -129,3 +129,29 @@ test("upload rejects oversized buffers before dispatch and never replays a lost 
   });
   assert.equal(requests.length, 2);
 });
+
+test("complete text transfers preserve Unicode and enforce the encoded byte limit", async (t) => {
+  let bytes;
+  const { sandbox, requests } = await connected(t, {
+    uploadSandboxFile: ({ request }, done) => {
+      bytes = request.content;
+      done(null, {});
+    },
+    downloadSandboxFile: (_, done) => done(null, { content: bytes }),
+  });
+  for (const content of ["", "\uFEFF🌱 hello\n", "é".repeat(524288)]) {
+    await sandbox.files.writeText("note", content);
+    assert.equal(await sandbox.files.readText("note"), content);
+  }
+  const before = requests.length;
+  const allocate = Buffer.from;
+  t.mock.method(Buffer, "from", function (input, ...args) {
+    if (typeof input === "string" && Buffer.byteLength(input) > 1048576)
+      throw new Error("oversized text was allocated");
+    return allocate.call(Buffer, input, ...args);
+  });
+  await assert.rejects(sandbox.files.writeText("note", "é".repeat(524289)), {
+    code: "file_too_large",
+  });
+  assert.equal(requests.length, before);
+});

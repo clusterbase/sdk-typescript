@@ -55,10 +55,9 @@ try {
   });
   console.log(`Accepted staging Sandbox ${sandbox.id}`);
   assert.equal((await sandbox.waitUntilRunning()).status, "running");
-  const result = await sandbox.commands.run("sh", [
-    "-c",
-    "echo hello > /workspace/hello.txt",
-  ]);
+  await sandbox.files.writeText("hello.txt", "hello\n");
+  const result = await sandbox.commands.run("cat", ["/workspace/hello.txt"]);
+  assert.equal(result.stdout, "hello\n");
   assert.equal(result.exitCode, 0);
   assert.equal(result.timedOut, false);
   assert.equal(result.error, "");
@@ -83,6 +82,7 @@ try {
   await assert.rejects(reconnected.files.download("../outside"), {
     code: "invalid_path",
   });
+  assert.equal(await reconnected.files.readText("hello.txt"), "hello\n");
   const directory = await reconnected.files.list("/workspace");
   assert.ok(directory.entries.some((entry) => entry.name === "hello.txt"));
   const file = await reconnected.files.read("/workspace/hello.txt");
