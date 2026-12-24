@@ -20,8 +20,9 @@ npm run test:staging
 
 The staging gate uses the logged-in CCP staging context or
 `E2E_STAGING_AUTH_TOKEN` and optional `E2E_ORG_ID`. It only targets
-`api.staging.clusterbase.dev`, creates one short-lived Sandbox, validates SDK
-lifecycle and rejected authentication, and observes deletion before returning.
+`api.staging.clusterbase.dev`, creates a short-lived Sandbox, discards
+the initial reply and recovers it from another client. It checks concurrent
+retries, execution, files and authentication, then observes deletion.
 It does not deploy services. Local tests use a real native gRPC server and cover
 deadlines, cancellation, identity, errors, and no replay/fallback.
 
@@ -52,7 +53,7 @@ From the repository root at the committed release revision, install the locked d
 ```sh
 npm ci --ignore-scripts
 npm pack
-npm run check:tarball -- ./clusterbase-sdk-0.3.0.tgz
+npm run check:tarball -- ./clusterbase-sdk-0.4.0.tgz
 ```
 
 Packing runs the SDK gate. The tarball check installs the archive in a temporary consumer project and imports the public API. Use the version from `package.json` in the filename.
@@ -60,11 +61,11 @@ Packing runs the SDK gate. The tarball check installs the archive in a temporary
 Before publishing, qualify the production quickstart with the release artifact, including create, command execution, file access, reconnect, and observed deletion. Using the authorized public npm publisher for the `@clusterbase` scope, publish the same tested archive and verify installation from a fresh consumer project:
 
 ```sh
-npm publish ./clusterbase-sdk-0.3.0.tgz --access public --registry=https://registry.npmjs.org/
+npm publish ./clusterbase-sdk-0.4.0.tgz --access public --registry=https://registry.npmjs.org/
 consumer=$(mktemp -d)
 cd "$consumer"
 npm init -y
-npm install --save-exact @clusterbase/sdk@0.3.0
+npm install --save-exact @clusterbase/sdk@0.4.0
 node --input-type=module -e 'import { SandboxClient } from "@clusterbase/sdk"; new SandboxClient({ token: "install-test" }).close();'
 ```
 

@@ -2,9 +2,10 @@
 
 ## Lifecycle API
 
-- `client.create({ template, ttlSeconds }, requestOptions)` returns an accepted
+- `client.create({ template, ttlSeconds, idempotencyKey? }, requestOptions)` returns an accepted
   handle. `creationPending` identifies a pending create receipt. `initial` retains
   the original observation; `launch` retains ready-create launch metadata.
+- `client.getByKey(idempotencyKey)` looks up a keyed allocation without creating a sandbox.
 - `client.connect(id)` fetches and reauthorizes an existing Sandbox.
 - `client.list()` returns handles in the selected organization. A credential bound to one organization needs no selector. With multiple memberships, pass `organizationId` to the constructor for create and list.
 - `sandbox.get()` returns a fresh observation with camelCase fields, a string
@@ -37,6 +38,27 @@ Use `await client.list()` to collect the organization's non-deleted sandboxes.
 Use `await client.listPage({ pageSize: 50, pageToken })` to read a single page.
 Start with an empty token and pass each returned `nextPageToken` to the next
 request until it is empty.
+
+## Recover a create after a timeout
+
+Save a unique key with the job before sending the request. Reuse it with the
+same template and TTL after a timeout or restart.
+
+```ts
+const desktop = await client.create({
+  template: { system: "desktop" },
+  ttlSeconds: 600,
+  idempotencyKey: job.id,
+});
+await desktop.waitUntilRunning();
+```
+
+Use `client.getByKey(job.id)` to inspect the sandbox without creating one.
+A lookup can return `not_found` while the original request is still in flight.
+Keys accept 1–128 ASCII letters, digits, dots, underscores and hyphens.
+Use the same organization and creating principal. Replays return current
+state and preserve the original expiry. Changed inputs conflict. After
+deletion the key stays spent, even after sandbox history expires.
 
 ## Commands and files
 
@@ -106,7 +128,7 @@ credentials are omitted. Missing or invalid typed details use a stable
 | `read_only` | The failed operation was an observation.                  |
 
 The client disables gRPC retries and never falls back to HTTP. Lost replies,
-deadlines, and cancellation do not prove server rollback. A lost create reply
+deadlines, and cancellation do not prove server rollback. An unkeyed create with a lost reply
 may leave an unknown ID; the SDK cannot promise cleanup of that resource. GET
 cannot reconstruct create-only launch metadata after a pending response. Use
 known IDs to inspect and clean up resources explicitly.

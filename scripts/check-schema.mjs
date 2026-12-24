@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const release = "v0.1.0";
+const release = "v0.2.0";
 const schema = "cluster/infra/v1/sandbox.proto";
 const upstream = await fetch(
   `https://raw.githubusercontent.com/clusterbase/clusterbase-proto/${release}/proto/${schema}`,

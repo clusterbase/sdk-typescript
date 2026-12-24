@@ -33,6 +33,8 @@ export type Template =
   | { name: string; expectedBuildId?: string; system?: never };
 export interface CreateOptions {
   template: Template;
+  /** Persist one unique key per logical create and reuse it on retries. */
+  idempotencyKey?: string;
   /** 60–86400 seconds; zero explicitly requests persistence for system templates. */
   ttlSeconds: number;
 }

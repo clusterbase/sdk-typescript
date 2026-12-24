@@ -7,6 +7,9 @@ package cluster.infra.v1;
 // node/guest APIs are not part of this contract. Native gRPC is not gRPC-Web.
 service SandboxService {
   rpc CreateSandbox(CreateSandboxRequest) returns (CreateSandboxResponse);
+  // A separate method prevents older servers from silently ignoring the key.
+  rpc CreateSandboxOnce(CreateSandboxOnceRequest) returns (CreateSandboxOnceResponse);
+  rpc GetSandboxByKey(GetSandboxByKeyRequest) returns (GetSandboxByKeyResponse);
   rpc GetSandbox(GetSandboxRequest) returns (GetSandboxResponse);
   rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesResponse);
   rpc DeleteSandbox(DeleteSandboxRequest) returns (DeleteSandboxResponse);
@@ -43,6 +46,7 @@ message Sandbox {
   // The immutable environment selected at admission, preserved across resume.
   optional string environment_revision_id = 10;
   SandboxWorkspaceSync workspace_sync = 11;
+  optional int64 root_disk_bytes = 12;
 }
 // Aggregate progress from the guest. Ready requires a running Sandbox.
 message SandboxWorkspaceSync {
@@ -90,6 +94,29 @@ message SandboxInputGrant {
   string expiry = 3;
   string signature = 4;
 }
+// One allocation per organization, creating principal and key. Replays return
+// current state, including terminal states. Changed inputs conflict. Use a new
+// key for a replacement. Keys are 1-128 ASCII letters, digits, dots, _ or -.
+message CreateSandboxOnceRequest {
+  string organization_id = 1;
+  string idempotency_key = 2;
+  oneof template {
+    string system_template_id = 3;
+    SandboxNamedTemplate named_template = 4;
+  }
+  optional int64 ttl_seconds = 5;
+}
+message CreateSandboxOnceResponse {
+  Sandbox sandbox = 1;
+}
+// Read only. A missing binding does not rule out an in-flight create.
+message GetSandboxByKeyRequest {
+  string organization_id = 1;
+  string idempotency_key = 2;
+}
+message GetSandboxByKeyResponse {
+  Sandbox sandbox = 1;
+}
 message CreateSandboxRequest {
   string organization_id = 1;
   oneof template {
@@ -110,6 +137,7 @@ message CreateSandboxRequest {
   repeated SandboxInputGrant input_grants = 12;
   // Reject a system-image rollout after confirmation, before sandbox admission.
   optional string expected_system_build_id = 14;
+  optional uint32 root_disk_gib = 15;
 }
 message SandboxRepositoryResult {
   string url = 1;

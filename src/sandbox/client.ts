@@ -1,10 +1,15 @@
-import { SandboxService } from "../generated/sandbox_pb.js";
+import { SandboxService, SandboxStatus } from "../generated/sandbox_pb.js";
 import { SandboxError } from "./errors.js";
 import { Sandbox } from "./handle.js";
 import { positiveTimeout } from "../transport/deadline.js";
 import { SandboxTransport } from "../transport/sandbox-rpc.js";
 import type { RequestOptions } from "../transport/options.js";
 import type { CreateOptions } from "./types.js";
+
+function validateKey(key: string): void {
+  if (typeof key !== "string" || !/^[a-zA-Z0-9_.-]{1,128}$/.test(key))
+    throw new SandboxError("invalid_options");
+}
 
 export class SandboxServiceClient {
   readonly #transport: SandboxTransport;
@@ -32,22 +37,40 @@ export class SandboxServiceClient {
       )
     )
       throw new SandboxError("invalid_options");
+    const input = {
+      organizationId: this.#transport.organizationId,
+      ttlSeconds: BigInt(options.ttlSeconds),
+      template: system
+        ? { case: "systemTemplateId" as const, value: template.system! }
+        : {
+            case: "namedTemplate" as const,
+            value: {
+              name: template.name,
+              expectedBuildId: template.expectedBuildId ?? "",
+            },
+          },
+    };
+    const deadline = { timeoutMs: 360_000, ...request };
+    if (options.idempotencyKey !== undefined) {
+      validateKey(options.idempotencyKey);
+      const { sandbox } = await this.#transport.request(
+        SandboxService.method.createSandboxOnce,
+        { ...input, idempotencyKey: options.idempotencyKey },
+        deadline,
+        true,
+      );
+      return Sandbox.fromResponse(
+        this.#transport,
+        sandbox,
+        sandbox?.status === SandboxStatus.CREATING,
+        undefined,
+        "unknown",
+      );
+    }
     const result = await this.#transport.request(
       SandboxService.method.createSandbox,
-      {
-        organizationId: this.#transport.organizationId,
-        ttlSeconds: BigInt(options.ttlSeconds),
-        template: system
-          ? { case: "systemTemplateId", value: template.system! }
-          : {
-              case: "namedTemplate",
-              value: {
-                name: template.name,
-                expectedBuildId: template.expectedBuildId ?? "",
-              },
-            },
-      },
-      { timeoutMs: 360_000, ...request },
+      input,
+      deadline,
       true,
     );
     if (result.outcome.case === "pending")
@@ -86,6 +109,21 @@ export class SandboxServiceClient {
         inputFilePaths: launch.inputFilePaths,
       },
     );
+  }
+
+  /** Look up an earlier create without allocating a sandbox. */
+  async getByKey(
+    idempotencyKey: string,
+    options: RequestOptions = {},
+  ): Promise<Sandbox> {
+    validateKey(idempotencyKey);
+    const result = await this.#transport.request(
+      SandboxService.method.getSandboxByKey,
+      { organizationId: this.#transport.organizationId, idempotencyKey },
+      options,
+      false,
+    );
+    return Sandbox.fromResponse(this.#transport, result.sandbox);
   }
 
   async connect(id: string, options: RequestOptions = {}): Promise<Sandbox> {

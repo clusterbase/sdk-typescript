@@ -41,7 +41,31 @@ const denied = testClient({
   organizationId,
   token: "invalid-test-token",
 });
-let sandbox;
+const start = {
+  template: { system: "development" },
+  ttlSeconds: 600,
+  idempotencyKey: crypto.randomUUID(),
+};
+const allocated = new Map();
+function track(sandbox) {
+  allocated.set(sandbox.id, sandbox);
+  return sandbox;
+}
+async function remove(sandbox) {
+  let observed = await sandbox.delete();
+  const deadline = Date.now() + 120_000;
+  while (observed.status !== "deleted" && Date.now() < deadline) {
+    await delay(1000);
+    observed = await sandbox.get();
+  }
+  assert.equal(
+    observed.status,
+    "deleted",
+    `Cleanup incomplete for ${sandbox.id}`,
+  );
+  console.log(`Observed completed deletion for ${sandbox.id}`);
+}
+
 try {
   await assert.rejects(denied.list(), (error) => error.grpcCode === 16);
   await assert.rejects(client.connect("sbx_sdk_missing_resource"), {
@@ -49,10 +73,23 @@ try {
     grpcCode: 5,
     outcome: "rejected",
   });
-  sandbox = await client.create({
-    template: { system: "development" },
-    ttlSeconds: 600,
-  });
+  const original = testClient({ endpoint, organizationId, token });
+  try {
+    // Discard the reply, as a process that died before persisting the ID would.
+    await original.create(start);
+  } finally {
+    original.close();
+  }
+  const sandbox = track(await client.getByKey(start.idempotencyKey));
+  const retries = await Promise.allSettled(
+    [client.create(start), client.create(start)].map((result) =>
+      result.then(track),
+    ),
+  );
+  for (const retry of retries) {
+    if (retry.status === "rejected") throw retry.reason;
+    assert.equal(retry.value.id, sandbox.id);
+  }
   console.log(`Accepted staging Sandbox ${sandbox.id}`);
   assert.equal((await sandbox.waitUntilRunning()).status, "running");
   await sandbox.files.writeText("hello.txt", "hello\n");
@@ -94,20 +131,19 @@ try {
   );
 } finally {
   try {
-    if (sandbox) {
-      let observed = await sandbox.delete();
-      const deadline = Date.now() + 120_000;
-      while (observed.status !== "deleted" && Date.now() < deadline) {
-        await delay(1000);
-        observed = await sandbox.get();
-      }
-      assert.equal(
-        observed.status,
-        "deleted",
-        `Cleanup incomplete for ${sandbox.id}`,
-      );
-      console.log(`Observed completed deletion for ${sandbox.id}`);
+    if (!allocated.size) {
+      await client
+        .getByKey(start.idempotencyKey)
+        .then(track)
+        .catch((error) => {
+          if (error.code !== "not_found") throw error;
+        });
     }
+    const results = await Promise.allSettled(
+      Array.from(allocated.values(), remove),
+    );
+    for (const result of results)
+      if (result.status === "rejected") throw result.reason;
   } finally {
     denied.close();
     client.close();

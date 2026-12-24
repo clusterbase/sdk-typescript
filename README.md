@@ -60,6 +60,7 @@ The example writes `desktop.png` in the current directory. Move an existing scre
 
 ## Learn more
 
+- [Retrying a create](docs/sandbox.md#recover-a-create-after-a-timeout) — recover the same sandbox after a lost response.
 - [Lifecycle and pagination](docs/sandbox.md#lifecycle-api) — create, reconnect, wait, list, and delete.
 - [Commands and files](docs/sandbox.md#commands-and-files) — execute programs and transfer workspace files.
 - [Failures and cleanup](docs/sandbox.md#failures-and-cleanup) — interpret errors and recover after a lost response.

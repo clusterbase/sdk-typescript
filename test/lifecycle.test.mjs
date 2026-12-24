@@ -398,3 +398,56 @@ test("credential-scoped client creates and lists without an organization selecto
   await assert.rejects(handle.get(), { code: "invalid_response" });
   await assert.rejects(handle.delete(), { code: "invalid_response" });
 });
+
+test("keyed create survives a lost reply and supports read-only recovery", async (t) => {
+  let lost = true;
+  const fixture = await server(t, {
+    createSandboxOnce: (_call, done) => {
+      if (lost) {
+        lost = false;
+        return done({
+          code: grpc.status.UNAVAILABLE,
+          details: "response lost",
+        });
+      }
+      done(null, { sandbox: record() });
+    },
+    getSandboxByKey: (_call, done) => done(null, { sandbox: running() }),
+  });
+  const options = { ...launch, idempotencyKey: "desktop.1" };
+  await assert.rejects(client(t, fixture.endpoint).create(options), {
+    outcome: "unknown",
+  });
+  const restarted = client(t, fixture.endpoint);
+  const sandbox = await restarted.create(options);
+  assert.equal(sandbox.creationPending, true);
+  assert.equal(
+    (await restarted.getByKey(options.idempotencyKey)).id,
+    sandbox.id,
+  );
+  for (const key of ["", " ", "a".repeat(129), "a/b"]) {
+    await assert.rejects(restarted.create({ ...launch, idempotencyKey: key }), {
+      code: "invalid_options",
+    });
+  }
+  assert.deepEqual(
+    fixture.requests.map((r) => r.method),
+    ["createSandboxOnce", "createSandboxOnce", "getSandboxByKey"],
+  );
+  for (const { body } of fixture.requests) {
+    assert.equal(body.organizationId, "org_test");
+    assert.equal(body.idempotencyKey, options.idempotencyKey);
+  }
+});
+
+test("an older server cannot turn a keyed create into an unkeyed allocation", async (t) => {
+  const fixture = await server(t, { createSandbox: pending });
+  await assert.rejects(
+    client(t, fixture.endpoint).create({ ...launch, idempotencyKey: "job-1" }),
+    { code: "grpc_unimplemented" },
+  );
+  assert.deepEqual(
+    fixture.requests.map((r) => r.method),
+    ["createSandboxOnce"],
+  );
+});
