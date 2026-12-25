@@ -92,6 +92,23 @@ try {
   }
   console.log(`Accepted staging Sandbox ${sandbox.id}`);
   assert.equal((await sandbox.waitUntilRunning()).status, "running");
+  const terminal = await sandbox.terminals.start("/bin/sh", {
+    rows: 24,
+    cols: 80,
+    args: ["-c", 'read line && printf "pty:%s" "$line"; exit 17'],
+    timeoutMs: 30_000,
+  });
+  assert.ok((await sandbox.terminals.list()).includes(terminal.id));
+  await terminal.resize({ rows: 31, cols: 92 });
+  await terminal.write(Buffer.from("ready\n"));
+  const events = await Array.fromAsync(terminal);
+  assert.deepEqual(events.at(-1), { type: "exit", exitCode: 17 });
+  assert.match(
+    Buffer.concat(
+      events.filter((e) => e.type === "output").map((e) => e.data),
+    ).toString(),
+    /pty:ready/,
+  );
   await sandbox.files.writeText("hello.txt", "hello\n");
   const result = await sandbox.commands.run("cat", ["/workspace/hello.txt"]);
   assert.equal(result.stdout, "hello\n");

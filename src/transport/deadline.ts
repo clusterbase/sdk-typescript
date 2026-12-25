@@ -1,5 +1,10 @@
 import { SandboxError } from "../sandbox/errors.js";
 import type { RequestOptions } from "./options.js";
+export function abortCode(closed: AbortSignal, caller?: AbortSignal) {
+  if (closed.aborted) return "client_closed";
+  return caller?.aborted ? "cancelled" : "timeout";
+}
+
 export function positiveTimeout(value: number): number {
   if (!Number.isSafeInteger(value) || value <= 0 || value > 2_147_483_647) {
     throw new SandboxError("invalid_options");

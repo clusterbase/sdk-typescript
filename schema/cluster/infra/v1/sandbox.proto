@@ -14,7 +14,34 @@ service SandboxService {
   rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesResponse);
   rpc DeleteSandbox(DeleteSandboxRequest) returns (DeleteSandboxResponse);
   rpc RetainSandbox(RetainSandboxRequest) returns (RetainSandboxResponse);
+  // Resume the caller's guest under normal billing admission, or refresh its
+  // idle timer when already running. Success means guest admission completed.
+  rpc WakeSandbox(WakeSandboxRequest) returns (WakeSandboxResponse);
+  // Human bearer only. Enroll the current user's CCP credentials and observe
+  // guest acknowledgement. No credential material crosses this RPC.
+  rpc EnsureSandboxCcp(EnsureSandboxCcpRequest) returns (EnsureSandboxCcpResponse);
+  // The creator grants a purpose to the configured automation service.
+  rpc CreateAutomationGrant(CreateAutomationGrantRequest) returns (CreateAutomationGrantResponse);
+  // Only the bound service may resolve the grant. Checks current membership.
+  rpc AccessAutomationGrant(AccessAutomationGrantRequest) returns (AccessAutomationGrantResponse);
+  rpc RevokeAutomationGrant(RevokeAutomationGrantRequest) returns (RevokeAutomationGrantResponse);
+  // Creator cleanup when no grant receipt is available.
+  rpc RevokeAutomationScope(RevokeAutomationScopeRequest) returns (RevokeAutomationScopeResponse);
+  // Trusted service cleanup fences late creation of the same peer scope.
+  rpc ReleasePeerScope(ReleasePeerScopeRequest) returns (ReleasePeerScopeResponse);
+  // Resolve the current system release before recording an environment recipe.
+  rpc ResolveSandboxBaseBuild(ResolveSandboxBaseBuildRequest) returns (ResolveSandboxBaseBuildResponse);
+  // Apply an organization-owned recipe and admit its build.
+  rpc ApplyEnvironmentTemplate(ApplyEnvironmentTemplateRequest) returns (ApplyEnvironmentTemplateResponse);
+  rpc GetEnvironmentTemplateBuild(GetEnvironmentTemplateBuildRequest) returns (GetEnvironmentTemplateBuildResponse);
+  // Idempotently archive a definition and request cancellation of unfinished builds.
+  rpc RetireEnvironmentTemplate(RetireEnvironmentTemplateRequest) returns (RetireEnvironmentTemplateResponse);
   rpc ExecuteSandbox(ExecuteSandboxRequest) returns (ExecuteSandboxResponse);
+  // The first frame selects a Sandbox and starts or attaches a terminal.
+  // Disconnect detaches. Never replay a start or input after a lost response.
+  rpc ConnectSandboxPty(stream ConnectSandboxPtyRequest) returns (stream ConnectSandboxPtyResponse);
+  rpc ListSandboxPtys(ListSandboxPtysRequest) returns (ListSandboxPtysResponse);
+  rpc TerminateSandboxPty(TerminateSandboxPtyRequest) returns (TerminateSandboxPtyResponse);
   rpc ListSandboxFiles(ListSandboxFilesRequest) returns (ListSandboxFilesResponse);
   rpc DownloadSandboxFile(DownloadSandboxFileRequest) returns (DownloadSandboxFileResponse);
   rpc UploadSandboxFile(UploadSandboxFileRequest) returns (UploadSandboxFileResponse);
@@ -193,6 +220,120 @@ message RetainSandboxRequest {
 message RetainSandboxResponse {
   Sandbox sandbox = 1;
 }
+message WakeSandboxRequest {
+  string sandbox_id = 1;
+}
+message WakeSandboxResponse {}
+message EnsureSandboxCcpRequest {
+  string sandbox_id = 1;
+}
+message EnsureSandboxCcpResponse {
+  // False means delivery is pending. Poll the same operation until ready.
+  // Absence is an invalid response.
+  optional bool ready = 1;
+}
+message CreateAutomationGrantRequest {
+  string sandbox_id = 1;
+  // routine:<id>, group_member:<id>, peer:<id> or voice:<id>.
+  string scope = 2;
+  // Required for voice (1 through 3600), omitted for all other purposes.
+  optional uint32 expires_in_seconds = 3;
+}
+message CreateAutomationGrantResponse {
+  string grant_id = 1;
+  string sandbox_id = 2;
+  string organization_id = 3;
+  string actor_id = 4;
+  string service_id = 5;
+  string scope = 6;
+}
+message AccessAutomationGrantRequest {
+  string sandbox_id = 1;
+  string grant_id = 2;
+  string scope = 3;
+}
+message AccessAutomationGrantResponse {
+  Sandbox sandbox = 1;
+}
+message RevokeAutomationGrantRequest {
+  string sandbox_id = 1;
+  string grant_id = 2;
+}
+message RevokeAutomationGrantResponse {}
+message RevokeAutomationScopeRequest {
+  string sandbox_id = 1;
+  string organization_id = 2;
+  string scope = 3;
+}
+message RevokeAutomationScopeResponse {}
+message ReleasePeerScopeRequest {
+  string sandbox_id = 1;
+  string organization_id = 2;
+  // Identifies the creator of the grant. The caller authenticates via metadata.
+  string actor_id = 3;
+  string scope = 4;
+}
+message ReleasePeerScopeResponse {}
+message ResolveSandboxBaseBuildRequest {
+  string template_id = 1;
+}
+message ResolveSandboxBaseBuildResponse {
+  string template_id = 1;
+  string build_id = 2;
+}
+message EnvironmentBuildPackages {
+  repeated string apt = 1;
+  repeated string pip = 2;
+  repeated string npm = 3;
+  repeated string cargo = 4;
+  repeated string gem = 5;
+  repeated string go = 6;
+}
+message ApplyEnvironmentTemplateRequest {
+  string organization_id = 1;
+  // Immutable environment identifier used as the private template name.
+  string environment_id = 2;
+  string base = 3;
+  uint32 vcpu = 4;
+  uint32 memory_mb = 5;
+  EnvironmentBuildPackages packages = 6;
+  string build_script = 7;
+}
+message ApplyEnvironmentTemplateResponse {
+  string template_id = 1;
+  string build_id = 2;
+}
+message GetEnvironmentTemplateBuildRequest {
+  string organization_id = 1;
+  string build_id = 2;
+}
+enum EnvironmentBuildState {
+  ENVIRONMENT_BUILD_STATE_UNSPECIFIED = 0;
+  ENVIRONMENT_BUILD_STATE_QUEUED = 1;
+  ENVIRONMENT_BUILD_STATE_BUILDING = 2;
+  ENVIRONMENT_BUILD_STATE_CANCELLING = 3;
+  ENVIRONMENT_BUILD_STATE_CANCELLED = 4;
+  ENVIRONMENT_BUILD_STATE_FAILED = 5;
+  ENVIRONMENT_BUILD_STATE_READY = 6;
+}
+message GetEnvironmentTemplateBuildResponse {
+  string organization_id = 1;
+  string build_id = 2;
+  EnvironmentBuildState state = 3;
+  optional string error_code = 4;
+  // Build output is private to the authorized organization.
+  string output = 5;
+  bool truncated = 6;
+}
+message RetireEnvironmentTemplateRequest {
+  string organization_id = 1;
+  string environment_id = 2;
+  // Match the saved receipt when present. After a lost apply response, look
+  // up the exact environment name within the organization. Absence is success
+  // only when recovering by name and the definition does not exist.
+  optional string template_id = 3;
+}
+message RetireEnvironmentTemplateResponse {}
 // Buffered foreground execution only. Nonzero exit is a successful RPC result.
 message ExecuteSandboxRequest {
   string sandbox_id = 1;
@@ -295,3 +436,42 @@ message DownloadSandboxFileRequest {
 message DownloadSandboxFileResponse {
   bytes content = 1;
 }
+
+message SandboxPtySize {
+  uint32 rows = 1;
+  uint32 cols = 2;
+}
+message SandboxPtyStart {
+  string program = 1;
+  repeated string args = 2;
+  string cwd = 3;
+  SandboxPtySize size = 4;
+}
+message ConnectSandboxPtyRequest {
+  // Required on the first frame, absent on input and resize.
+  string sandbox_id = 1;
+  oneof frame {
+    SandboxPtyStart start = 2;
+    string attach_id = 3;
+    bytes input = 4;
+    SandboxPtySize resize = 5;
+  }
+}
+message ConnectSandboxPtyResponse {
+  oneof frame {
+    string session_id = 1;
+    bytes output = 2;
+    int32 exit_code = 3;
+  }
+}
+message ListSandboxPtysRequest {
+  string sandbox_id = 1;
+}
+message ListSandboxPtysResponse {
+  repeated string session_ids = 1;
+}
+message TerminateSandboxPtyRequest {
+  string sandbox_id = 1;
+  string session_id = 2;
+}
+message TerminateSandboxPtyResponse {}

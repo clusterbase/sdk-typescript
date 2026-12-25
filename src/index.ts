@@ -33,3 +33,9 @@ export type {
   DesktopAccess,
   DesktopControlLease,
 } from "./sandbox/desktop.js";
+export type {
+  Terminal,
+  TerminalEvent,
+  TerminalSize,
+  TerminalOptions,
+} from "./sandbox/terminal.js";

@@ -1,5 +1,6 @@
-import { Client, credentials, Metadata, status } from "@grpc/grpc-js";
-import type { ServiceError } from "@grpc/grpc-js";
+import { openTerminal } from "./terminal.js";
+import { Client, credentials, Metadata } from "@grpc/grpc-js";
+import { rpcError } from "./rpc-error.js";
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
 import type {
   DescMessage,
@@ -7,14 +8,11 @@ import type {
   MessageInitShape,
   MessageShape,
 } from "@bufbuild/protobuf";
-import {
-  SandboxService,
-  SandboxErrorDetailSchema,
-} from "../generated/sandbox_pb.js";
-import { DesktopLeaseConflictError, SandboxError } from "../sandbox/errors.js";
-import { StatusSchema } from "../generated/status_pb.js";
+import { SandboxService } from "../generated/sandbox_pb.js";
+import { SandboxError } from "../sandbox/errors.js";
+
 import type { Outcome } from "../sandbox/errors.js";
-import { abortable, budget, positiveTimeout } from "./deadline.js";
+import { abortable, abortCode, budget, positiveTimeout } from "./deadline.js";
 
 import type { ClientOptions, RequestOptions } from "./options.js";
 
@@ -74,6 +72,44 @@ export class SandboxTransport {
     this.#client.close();
   }
 
+  async #metadata(
+    signal: AbortSignal,
+    context: { sandboxId?: string; outcome: Outcome },
+  ) {
+    signal.throwIfAborted();
+    const token = await abortable(
+      Promise.resolve().then(() =>
+        typeof this.#token === "function" ? this.#token(signal) : this.#token,
+      ),
+      signal,
+    );
+    if (
+      typeof token !== "string" ||
+      !token.trim() ||
+      /[^\x21-\x7e]/.test(token)
+    )
+      throw new SandboxError("invalid_credentials", context);
+    signal.throwIfAborted();
+    const metadata = new Metadata();
+    metadata.set("authorization", `Bearer ${token}`);
+    return metadata;
+  }
+
+  terminal(
+    sandboxId: string,
+    frame: Parameters<typeof openTerminal>[2],
+    options: RequestOptions,
+  ) {
+    return openTerminal(
+      this.#client,
+      sandboxId,
+      frame,
+      options,
+      this.#closed.signal,
+      (signal) => this.#metadata(signal, { sandboxId, outcome: "not_sent" }),
+    );
+  }
+
   async request<I extends DescMessage, O extends DescMessage>(
     method: DescMethod & { input: I; output: O },
     input: MessageInitShape<I>,
@@ -95,22 +131,8 @@ export class SandboxTransport {
       ...(sandboxId === undefined ? {} : { sandboxId }),
     });
     try {
+      const metadata = await this.#metadata(signal, context());
       signal.throwIfAborted();
-      const token = await abortable(
-        Promise.resolve().then(() =>
-          typeof this.#token === "function" ? this.#token(signal) : this.#token,
-        ),
-        signal,
-      );
-      if (
-        typeof token !== "string" ||
-        !token.trim() ||
-        /[^\x21-\x7e]/.test(token)
-      )
-        throw new SandboxError("invalid_credentials", context());
-      signal.throwIfAborted();
-      const metadata = new Metadata();
-      metadata.set("authorization", `Bearer ${token}`);
       dispatched = true;
       return await new Promise<MessageShape<O>>((resolve, reject) => {
         const call = this.#client.makeUnaryRequest(
@@ -136,63 +158,15 @@ export class SandboxTransport {
     } catch (error) {
       if (signal.aborted)
         throw new SandboxError(
-          this.#closed.signal.aborted
-            ? "client_closed"
-            : options.signal?.aborted
-              ? "cancelled"
-              : "timeout",
+          abortCode(this.#closed.signal, options.signal),
           context(),
         );
       if (error instanceof SandboxError) throw error;
       if (!dispatched)
         throw new SandboxError("credentials_unavailable", context());
-      const rpc = error as ServiceError;
-      const rejected = [
-        status.INVALID_ARGUMENT,
-        status.NOT_FOUND,
-        status.ALREADY_EXISTS,
-        status.PERMISSION_DENIED,
-        status.UNAUTHENTICATED,
-        status.FAILED_PRECONDITION,
-        status.OUT_OF_RANGE,
-        status.UNIMPLEMENTED,
-      ].includes(rpc.code);
-      const code = productCode(rpc);
-      const ErrorType =
-        code === "control_lease_conflict" &&
-        rpc.code === status.FAILED_PRECONDITION
-          ? DesktopLeaseConflictError
-          : SandboxError;
-      throw new ErrorType(code, {
-        ...context(),
-        grpcCode: rpc.code,
-        outcome: rejected ? "rejected" : context().outcome,
-      });
+      throw rpcError(error, context());
     } finally {
       deadline.close();
     }
   }
-}
-
-function productCode(error: ServiceError): string {
-  const detail = error.metadata?.get("grpc-status-details-bin")[0];
-  if (Buffer.isBuffer(detail) && detail.length <= 4096) {
-    try {
-      const envelope = fromBinary(StatusSchema, detail);
-      const product = envelope.details.find(
-        (entry) =>
-          entry.typeUrl ===
-          "type.googleapis.com/cluster.infra.v1.SandboxErrorDetail",
-      );
-      if (envelope.code === error.code && product) {
-        const code = fromBinary(SandboxErrorDetailSchema, product.value).code;
-        if (/^[a-z][a-z0-9_]{0,79}$/.test(code)) return code;
-      }
-    } catch {
-      /* Invalid details cannot expose native diagnostics. */
-    }
-  }
-  if (error.code === status.DEADLINE_EXCEEDED) return "timeout";
-  if (error.code === status.CANCELLED) return "cancelled";
-  return `grpc_${status[error.code]?.toLowerCase() ?? "unknown"}`;
 }

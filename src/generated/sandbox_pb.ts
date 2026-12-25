@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cluster/infra/v1/sandbox.proto.
  */
 export const file_cluster_infra_v1_sandbox: GenFile = /*@__PURE__*/
-  fileDesc("Ch5jbHVzdGVyL2luZnJhL3YxL3NhbmRib3gucHJvdG8SEGNsdXN0ZXIuaW5mcmEudjEizAMKB1NhbmRib3gSCgoCaWQYASABKAkSFwoPb3JnYW5pemF0aW9uX2lkGAIgASgJEhkKEXRlbXBsYXRlX2J1aWxkX2lkGAMgASgJEi8KBnN0YXR1cxgEIAEoDjIfLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFN0YXR1cxISCgpnZW5lcmF0aW9uGAUgASgDEhcKCmV4cGlyZXNfYXQYBiABKAlIAIgBARISCgpjcmVhdGVkX2F0GAcgASgJEhIKCnVwZGF0ZWRfYXQYCCABKAkSOAoIc2VydmljZXMYCSADKAsyJi5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hQdWJsaWNTZXJ2aWNlEiQKF2Vudmlyb25tZW50X3JldmlzaW9uX2lkGAogASgJSAGIAQESPgoOd29ya3NwYWNlX3N5bmMYCyABKAsyJi5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hXb3Jrc3BhY2VTeW5jEhwKD3Jvb3RfZGlza19ieXRlcxgMIAEoA0gCiAEBQg0KC19leHBpcmVzX2F0QhoKGF9lbnZpcm9ubWVudF9yZXZpc2lvbl9pZEISChBfcm9vdF9kaXNrX2J5dGVzIskDChRTYW5kYm94V29ya3NwYWNlU3luYxINCgVwaGFzZRgBIAEoCRITCgt0b3RhbF9maWxlcxgCIAEoBBIWCg52ZXJpZmllZF9maWxlcxgDIAEoBBITCgt0b3RhbF9ieXRlcxgEIAEoBBIWCg52ZXJpZmllZF9ieXRlcxgFIAEoBBISCgplbGFwc2VkX21zGAYgASgEEhEKBGNvZGUYByABKAlIAIgBARIbCg5yZXF1aXJlZF9ieXRlcxgIIAEoBEgBiAEBEhwKD2F2YWlsYWJsZV9ieXRlcxgJIAEoBEgCiAEBEhwKD3JlcXVpcmVkX2lub2RlcxgKIAEoBEgDiAEBEh0KEGF2YWlsYWJsZV9pbm9kZXMYCyABKARIBIgBARIYCgtodHRwX3N0YXR1cxgMIAEoDUgFiAEBEhcKCmZpbGVfYnl0ZXMYDSABKANIBogBAUIHCgVfY29kZUIRCg9fcmVxdWlyZWRfYnl0ZXNCEgoQX2F2YWlsYWJsZV9ieXRlc0ISChBfcmVxdWlyZWRfaW5vZGVzQhMKEV9hdmFpbGFibGVfaW5vZGVzQg4KDF9odHRwX3N0YXR1c0INCgtfZmlsZV9ieXRlcyJ+ChlTYW5kYm94UHJlcGFyaW5nV29ya3NwYWNlEioKB3NhbmRib3gYASABKAsyGS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3gSNQoGbGF1bmNoGAIgASgLMiUuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TGF1bmNoUmVzdWx0IkMKFFNhbmRib3hQdWJsaWNTZXJ2aWNlEgwKBG5hbWUYASABKAkSEAoIcHJvdG9jb2wYAiABKAkSCwoDdXJsGAMgASgJIj8KFFNhbmRib3hOYW1lZFRlbXBsYXRlEgwKBG5hbWUYASABKAkSGQoRZXhwZWN0ZWRfYnVpbGRfaWQYAiABKAkiVAoRU2FuZGJveFJlcG9zaXRvcnkSCwoDdXJsGAEgASgJEg4KBmJyYW5jaBgCIAEoCRIUCgxjaGVja291dF9zaGEYAyABKAkSDAoEcGF0aBgEIAEoCSJEChNTYW5kYm94SW5zdGFsbGF0aW9uEhcKD2luc3RhbGxhdGlvbl9pZBgBIAEoAxIUCgxyZXBvc2l0b3JpZXMYAiADKAkiVQoRU2FuZGJveElucHV0R3JhbnQSDwoHZmlsZV9pZBgBIAEoCRIMCgRib2R5GAIgASgJEg4KBmV4cGlyeRgDIAEoCRIRCglzaWduYXR1cmUYBCABKAki4gEKGENyZWF0ZVNhbmRib3hPbmNlUmVxdWVzdBIXCg9vcmdhbml6YXRpb25faWQYASABKAkSFwoPaWRlbXBvdGVuY3lfa2V5GAIgASgJEhwKEnN5c3RlbV90ZW1wbGF0ZV9pZBgDIAEoCUgAEkAKDm5hbWVkX3RlbXBsYXRlGAQgASgLMiYuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TmFtZWRUZW1wbGF0ZUgAEhgKC3R0bF9zZWNvbmRzGAUgASgDSAGIAQFCCgoIdGVtcGxhdGVCDgoMX3R0bF9zZWNvbmRzIkcKGUNyZWF0ZVNhbmRib3hPbmNlUmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCJKChZHZXRTYW5kYm94QnlLZXlSZXF1ZXN0EhcKD29yZ2FuaXphdGlvbl9pZBgBIAEoCRIXCg9pZGVtcG90ZW5jeV9rZXkYAiABKAkiRQoXR2V0U2FuZGJveEJ5S2V5UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCLSBQoUQ3JlYXRlU2FuZGJveFJlcXVlc3QSFwoPb3JnYW5pemF0aW9uX2lkGAEgASgJEhwKEnN5c3RlbV90ZW1wbGF0ZV9pZBgCIAEoCUgAEkAKDm5hbWVkX3RlbXBsYXRlGAMgASgLMiYuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TmFtZWRUZW1wbGF0ZUgAEiEKF2Vudmlyb25tZW50X3JldmlzaW9uX2lkGA0gASgJSAASGAoLdHRsX3NlY29uZHMYBCABKANIAYgBARIXCg9ydW50aW1lX3Byb2ZpbGUYBSABKAkSFwoPY2NwX2NyZWRlbnRpYWxzGAYgASgIEjYKCWdpdF9yZXBvcxgHIAMoCzIjLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFJlcG9zaXRvcnkSPAoDZW52GAggAygLMi8uY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94UmVxdWVzdC5FbnZFbnRyeRJCChNnaXRodWJfaW5zdGFsbGF0aW9uGAkgASgLMiUuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94SW5zdGFsbGF0aW9uEhEKCWZvbGRlcl9pZBgKIAEoCRIQCghmaWxlX2lkcxgLIAMoCRI5CgxpbnB1dF9ncmFudHMYDCADKAsyIy5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hJbnB1dEdyYW50EiUKGGV4cGVjdGVkX3N5c3RlbV9idWlsZF9pZBgOIAEoCUgCiAEBEhoKDXJvb3RfZGlza19naWIYDyABKA1IA4gBARoqCghFbnZFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgoKCHRlbXBsYXRlQg4KDF90dGxfc2Vjb25kc0IbChlfZXhwZWN0ZWRfc3lzdGVtX2J1aWxkX2lkQhAKDl9yb290X2Rpc2tfZ2liIrABChdTYW5kYm94UmVwb3NpdG9yeVJlc3VsdBILCgN1cmwYASABKAkSEwoGYnJhbmNoGAIgASgJSACIAQESGQoMY2hlY2tvdXRfc2hhGAMgASgJSAGIAQESEQoEcGF0aBgEIAEoCUgCiAEBEhQKB3dhcm5pbmcYBSABKAlIA4gBAUIJCgdfYnJhbmNoQg8KDV9jaGVja291dF9zaGFCBwoFX3BhdGhCCgoIX3dhcm5pbmci1gEKE1NhbmRib3hMYXVuY2hSZXN1bHQSPwoMY2xvbmVkX3JlcG9zGAEgAygLMikuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94UmVwb3NpdG9yeVJlc3VsdBIbCg53b3Jrc3BhY2VfcGF0aBgCIAEoCUgAiAEBEh4KEXdvcmtzcGFjZV93YXJuaW5nGAMgASgJSAGIAQESGAoQaW5wdXRfZmlsZV9wYXRocxgEIAMoCUIRCg9fd29ya3NwYWNlX3BhdGhCFAoSX3dvcmtzcGFjZV93YXJuaW5nInEKDFNhbmRib3hSZWFkeRIqCgdzYW5kYm94GAEgASgLMhkuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94EjUKBmxhdW5jaBgCIAEoCzIlLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveExhdW5jaFJlc3VsdCLNAQoVQ3JlYXRlU2FuZGJveFJlc3BvbnNlEiwKB3BlbmRpbmcYASABKAsyGS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hIABIvCgVyZWFkeRgCIAEoCzIeLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFJlYWR5SAASSgoTcHJlcGFyaW5nX3dvcmtzcGFjZRgDIAEoCzIrLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFByZXBhcmluZ1dvcmtzcGFjZUgAQgkKB291dGNvbWUiJwoRR2V0U2FuZGJveFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSJAChJHZXRTYW5kYm94UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCJWChRMaXN0U2FuZGJveGVzUmVxdWVzdBIXCg9vcmdhbml6YXRpb25faWQYASABKAkSEQoJcGFnZV9zaXplGAIgASgNEhIKCnBhZ2VfdG9rZW4YAyABKAkiXgoVTGlzdFNhbmRib3hlc1Jlc3BvbnNlEiwKCXNhbmRib3hlcxgBIAMoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiKgoURGVsZXRlU2FuZGJveFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSJDChVEZWxldGVTYW5kYm94UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCIqChRSZXRhaW5TYW5kYm94UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJIkMKFVJldGFpblNhbmRib3hSZXNwb25zZRIqCgdzYW5kYm94GAEgASgLMhkuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94IpEBChVFeGVjdXRlU2FuZGJveFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIPCgdjb21tYW5kGAIgASgJEgwKBGFyZ3MYAyADKAkSEwoLd29ya2luZ19kaXIYBCABKAkSHAoPdGltZW91dF9zZWNvbmRzGAUgASgDSACIAQFCEgoQX3RpbWVvdXRfc2Vjb25kcyJ9ChZFeGVjdXRlU2FuZGJveFJlc3BvbnNlEg4KBnN0ZG91dBgBIAEoCRIOCgZzdGRlcnIYAiABKAkSEQoJZXhpdF9jb2RlGAMgASgFEg0KBWVycm9yGAQgASgJEg8KB3RpbWVvdXQYBSABKAgSEAoIZHVyYXRpb24YBiABKAkiOwoXTGlzdFNhbmRib3hGaWxlc1JlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIk8KFVNhbmRib3hXb3Jrc3BhY2VFbnRyeRIMCgRuYW1lGAEgASgJEgwKBHBhdGgYAiABKAkSDAoEa2luZBgDIAEoCRIMCgRzaXplGAQgASgEInUKGExpc3RTYW5kYm94RmlsZXNSZXNwb25zZRIMCgRwYXRoGAEgASgJEjgKB2VudHJpZXMYAiADKAsyJy5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hXb3Jrc3BhY2VFbnRyeRIRCgl0cnVuY2F0ZWQYAyABKAgiOgoWUmVhZFNhbmRib3hGaWxlUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEgwKBHBhdGgYAiABKAkiWQoXUmVhZFNhbmRib3hGaWxlUmVzcG9uc2USDAoEcGF0aBgBIAEoCRIPCgdjb250ZW50GAIgASgJEgwKBHNpemUYAyABKAQSEQoJdHJ1bmNhdGVkGAQgASgIIlcKHkNyZWF0ZVNhbmRib3hQb3J0QWNjZXNzUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEgwKBHBvcnQYAiABKAkSEwoLdHRsX3NlY29uZHMYAyABKAMiVgofQ3JlYXRlU2FuZGJveFBvcnRBY2Nlc3NSZXNwb25zZRIQCghlbmRwb2ludBgBIAEoCRINCgV0b2tlbhgCIAEoCRISCgpleHBpcmVzX2F0GAMgASgJImgKHEFjcXVpcmVTYW5kYm94Q29udHJvbFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIQCghsZWFzZV9pZBgCIAEoCRINCgV0b2tlbhgDIAEoCRITCgt0dGxfc2Vjb25kcxgEIAEoAyJ1Ch1BY3F1aXJlU2FuZGJveENvbnRyb2xSZXNwb25zZRIQCghsZWFzZV9pZBgBIAEoCRINCgVmZW5jZRgCIAEoAxIQCghlbmRwb2ludBgDIAEoCRINCgV0b2tlbhgEIAEoCRISCgpleHBpcmVzX2F0GAUgASgJImYKGlJlbmV3U2FuZGJveENvbnRyb2xSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSEAoIbGVhc2VfaWQYAiABKAkSDQoFZmVuY2UYAyABKAMSEwoLdHRsX3NlY29uZHMYBCABKAMiMQobUmVuZXdTYW5kYm94Q29udHJvbFJlc3BvbnNlEhIKCmV4cGlyZXNfYXQYASABKAkiUwocUmVsZWFzZVNhbmRib3hDb250cm9sUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEhAKCGxlYXNlX2lkGAIgASgJEg0KBWZlbmNlGAMgASgDIh8KHVJlbGVhc2VTYW5kYm94Q29udHJvbFJlc3BvbnNlIiIKElNhbmRib3hFcnJvckRldGFpbBIMCgRjb2RlGAEgASgJIk0KGFVwbG9hZFNhbmRib3hGaWxlUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEgwKBHBhdGgYAiABKAkSDwoHY29udGVudBgDIAEoDCIbChlVcGxvYWRTYW5kYm94RmlsZVJlc3BvbnNlIj4KGkRvd25sb2FkU2FuZGJveEZpbGVSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIuChtEb3dubG9hZFNhbmRib3hGaWxlUmVzcG9uc2USDwoHY29udGVudBgBIAEoDCq+AQoNU2FuZGJveFN0YXR1cxIeChpTQU5EQk9YX1NUQVRVU19VTlNQRUNJRklFRBAAEhsKF1NBTkRCT1hfU1RBVFVTX0NSRUFUSU5HEAESGgoWU0FOREJPWF9TVEFUVVNfUlVOTklORxACEh0KGVNBTkRCT1hfU1RBVFVTX0RFU1RST1lJTkcQAxIaChZTQU5EQk9YX1NUQVRVU19ERUxFVEVEEAQSGQoVU0FOREJPWF9TVEFUVVNfRkFJTEVEEAUyyQ0KDlNhbmRib3hTZXJ2aWNlEmAKDUNyZWF0ZVNhbmRib3gSJi5jbHVzdGVyLmluZnJhLnYxLkNyZWF0ZVNhbmRib3hSZXF1ZXN0GicuY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94UmVzcG9uc2USbAoRQ3JlYXRlU2FuZGJveE9uY2USKi5jbHVzdGVyLmluZnJhLnYxLkNyZWF0ZVNhbmRib3hPbmNlUmVxdWVzdBorLmNsdXN0ZXIuaW5mcmEudjEuQ3JlYXRlU2FuZGJveE9uY2VSZXNwb25zZRJmCg9HZXRTYW5kYm94QnlLZXkSKC5jbHVzdGVyLmluZnJhLnYxLkdldFNhbmRib3hCeUtleVJlcXVlc3QaKS5jbHVzdGVyLmluZnJhLnYxLkdldFNhbmRib3hCeUtleVJlc3BvbnNlElcKCkdldFNhbmRib3gSIy5jbHVzdGVyLmluZnJhLnYxLkdldFNhbmRib3hSZXF1ZXN0GiQuY2x1c3Rlci5pbmZyYS52MS5HZXRTYW5kYm94UmVzcG9uc2USYAoNTGlzdFNhbmRib3hlcxImLmNsdXN0ZXIuaW5mcmEudjEuTGlzdFNhbmRib3hlc1JlcXVlc3QaJy5jbHVzdGVyLmluZnJhLnYxLkxpc3RTYW5kYm94ZXNSZXNwb25zZRJgCg1EZWxldGVTYW5kYm94EiYuY2x1c3Rlci5pbmZyYS52MS5EZWxldGVTYW5kYm94UmVxdWVzdBonLmNsdXN0ZXIuaW5mcmEudjEuRGVsZXRlU2FuZGJveFJlc3BvbnNlEmAKDVJldGFpblNhbmRib3gSJi5jbHVzdGVyLmluZnJhLnYxLlJldGFpblNhbmRib3hSZXF1ZXN0GicuY2x1c3Rlci5pbmZyYS52MS5SZXRhaW5TYW5kYm94UmVzcG9uc2USYwoORXhlY3V0ZVNhbmRib3gSJy5jbHVzdGVyLmluZnJhLnYxLkV4ZWN1dGVTYW5kYm94UmVxdWVzdBooLmNsdXN0ZXIuaW5mcmEudjEuRXhlY3V0ZVNhbmRib3hSZXNwb25zZRJpChBMaXN0U2FuZGJveEZpbGVzEikuY2x1c3Rlci5pbmZyYS52MS5MaXN0U2FuZGJveEZpbGVzUmVxdWVzdBoqLmNsdXN0ZXIuaW5mcmEudjEuTGlzdFNhbmRib3hGaWxlc1Jlc3BvbnNlEnIKE0Rvd25sb2FkU2FuZGJveEZpbGUSLC5jbHVzdGVyLmluZnJhLnYxLkRvd25sb2FkU2FuZGJveEZpbGVSZXF1ZXN0Gi0uY2x1c3Rlci5pbmZyYS52MS5Eb3dubG9hZFNhbmRib3hGaWxlUmVzcG9uc2USbAoRVXBsb2FkU2FuZGJveEZpbGUSKi5jbHVzdGVyLmluZnJhLnYxLlVwbG9hZFNhbmRib3hGaWxlUmVxdWVzdBorLmNsdXN0ZXIuaW5mcmEudjEuVXBsb2FkU2FuZGJveEZpbGVSZXNwb25zZRJmCg9SZWFkU2FuZGJveEZpbGUSKC5jbHVzdGVyLmluZnJhLnYxLlJlYWRTYW5kYm94RmlsZVJlcXVlc3QaKS5jbHVzdGVyLmluZnJhLnYxLlJlYWRTYW5kYm94RmlsZVJlc3BvbnNlEn4KF0NyZWF0ZVNhbmRib3hQb3J0QWNjZXNzEjAuY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94UG9ydEFjY2Vzc1JlcXVlc3QaMS5jbHVzdGVyLmluZnJhLnYxLkNyZWF0ZVNhbmRib3hQb3J0QWNjZXNzUmVzcG9uc2USeAoVQWNxdWlyZVNhbmRib3hDb250cm9sEi4uY2x1c3Rlci5pbmZyYS52MS5BY3F1aXJlU2FuZGJveENvbnRyb2xSZXF1ZXN0Gi8uY2x1c3Rlci5pbmZyYS52MS5BY3F1aXJlU2FuZGJveENvbnRyb2xSZXNwb25zZRJyChNSZW5ld1NhbmRib3hDb250cm9sEiwuY2x1c3Rlci5pbmZyYS52MS5SZW5ld1NhbmRib3hDb250cm9sUmVxdWVzdBotLmNsdXN0ZXIuaW5mcmEudjEuUmVuZXdTYW5kYm94Q29udHJvbFJlc3BvbnNlEngKFVJlbGVhc2VTYW5kYm94Q29udHJvbBIuLmNsdXN0ZXIuaW5mcmEudjEuUmVsZWFzZVNhbmRib3hDb250cm9sUmVxdWVzdBovLmNsdXN0ZXIuaW5mcmEudjEuUmVsZWFzZVNhbmRib3hDb250cm9sUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("Ch5jbHVzdGVyL2luZnJhL3YxL3NhbmRib3gucHJvdG8SEGNsdXN0ZXIuaW5mcmEudjEizAMKB1NhbmRib3gSCgoCaWQYASABKAkSFwoPb3JnYW5pemF0aW9uX2lkGAIgASgJEhkKEXRlbXBsYXRlX2J1aWxkX2lkGAMgASgJEi8KBnN0YXR1cxgEIAEoDjIfLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFN0YXR1cxISCgpnZW5lcmF0aW9uGAUgASgDEhcKCmV4cGlyZXNfYXQYBiABKAlIAIgBARISCgpjcmVhdGVkX2F0GAcgASgJEhIKCnVwZGF0ZWRfYXQYCCABKAkSOAoIc2VydmljZXMYCSADKAsyJi5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hQdWJsaWNTZXJ2aWNlEiQKF2Vudmlyb25tZW50X3JldmlzaW9uX2lkGAogASgJSAGIAQESPgoOd29ya3NwYWNlX3N5bmMYCyABKAsyJi5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hXb3Jrc3BhY2VTeW5jEhwKD3Jvb3RfZGlza19ieXRlcxgMIAEoA0gCiAEBQg0KC19leHBpcmVzX2F0QhoKGF9lbnZpcm9ubWVudF9yZXZpc2lvbl9pZEISChBfcm9vdF9kaXNrX2J5dGVzIskDChRTYW5kYm94V29ya3NwYWNlU3luYxINCgVwaGFzZRgBIAEoCRITCgt0b3RhbF9maWxlcxgCIAEoBBIWCg52ZXJpZmllZF9maWxlcxgDIAEoBBITCgt0b3RhbF9ieXRlcxgEIAEoBBIWCg52ZXJpZmllZF9ieXRlcxgFIAEoBBISCgplbGFwc2VkX21zGAYgASgEEhEKBGNvZGUYByABKAlIAIgBARIbCg5yZXF1aXJlZF9ieXRlcxgIIAEoBEgBiAEBEhwKD2F2YWlsYWJsZV9ieXRlcxgJIAEoBEgCiAEBEhwKD3JlcXVpcmVkX2lub2RlcxgKIAEoBEgDiAEBEh0KEGF2YWlsYWJsZV9pbm9kZXMYCyABKARIBIgBARIYCgtodHRwX3N0YXR1cxgMIAEoDUgFiAEBEhcKCmZpbGVfYnl0ZXMYDSABKANIBogBAUIHCgVfY29kZUIRCg9fcmVxdWlyZWRfYnl0ZXNCEgoQX2F2YWlsYWJsZV9ieXRlc0ISChBfcmVxdWlyZWRfaW5vZGVzQhMKEV9hdmFpbGFibGVfaW5vZGVzQg4KDF9odHRwX3N0YXR1c0INCgtfZmlsZV9ieXRlcyJ+ChlTYW5kYm94UHJlcGFyaW5nV29ya3NwYWNlEioKB3NhbmRib3gYASABKAsyGS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3gSNQoGbGF1bmNoGAIgASgLMiUuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TGF1bmNoUmVzdWx0IkMKFFNhbmRib3hQdWJsaWNTZXJ2aWNlEgwKBG5hbWUYASABKAkSEAoIcHJvdG9jb2wYAiABKAkSCwoDdXJsGAMgASgJIj8KFFNhbmRib3hOYW1lZFRlbXBsYXRlEgwKBG5hbWUYASABKAkSGQoRZXhwZWN0ZWRfYnVpbGRfaWQYAiABKAkiVAoRU2FuZGJveFJlcG9zaXRvcnkSCwoDdXJsGAEgASgJEg4KBmJyYW5jaBgCIAEoCRIUCgxjaGVja291dF9zaGEYAyABKAkSDAoEcGF0aBgEIAEoCSJEChNTYW5kYm94SW5zdGFsbGF0aW9uEhcKD2luc3RhbGxhdGlvbl9pZBgBIAEoAxIUCgxyZXBvc2l0b3JpZXMYAiADKAkiVQoRU2FuZGJveElucHV0R3JhbnQSDwoHZmlsZV9pZBgBIAEoCRIMCgRib2R5GAIgASgJEg4KBmV4cGlyeRgDIAEoCRIRCglzaWduYXR1cmUYBCABKAki4gEKGENyZWF0ZVNhbmRib3hPbmNlUmVxdWVzdBIXCg9vcmdhbml6YXRpb25faWQYASABKAkSFwoPaWRlbXBvdGVuY3lfa2V5GAIgASgJEhwKEnN5c3RlbV90ZW1wbGF0ZV9pZBgDIAEoCUgAEkAKDm5hbWVkX3RlbXBsYXRlGAQgASgLMiYuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TmFtZWRUZW1wbGF0ZUgAEhgKC3R0bF9zZWNvbmRzGAUgASgDSAGIAQFCCgoIdGVtcGxhdGVCDgoMX3R0bF9zZWNvbmRzIkcKGUNyZWF0ZVNhbmRib3hPbmNlUmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCJKChZHZXRTYW5kYm94QnlLZXlSZXF1ZXN0EhcKD29yZ2FuaXphdGlvbl9pZBgBIAEoCRIXCg9pZGVtcG90ZW5jeV9rZXkYAiABKAkiRQoXR2V0U2FuZGJveEJ5S2V5UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCLSBQoUQ3JlYXRlU2FuZGJveFJlcXVlc3QSFwoPb3JnYW5pemF0aW9uX2lkGAEgASgJEhwKEnN5c3RlbV90ZW1wbGF0ZV9pZBgCIAEoCUgAEkAKDm5hbWVkX3RlbXBsYXRlGAMgASgLMiYuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94TmFtZWRUZW1wbGF0ZUgAEiEKF2Vudmlyb25tZW50X3JldmlzaW9uX2lkGA0gASgJSAASGAoLdHRsX3NlY29uZHMYBCABKANIAYgBARIXCg9ydW50aW1lX3Byb2ZpbGUYBSABKAkSFwoPY2NwX2NyZWRlbnRpYWxzGAYgASgIEjYKCWdpdF9yZXBvcxgHIAMoCzIjLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFJlcG9zaXRvcnkSPAoDZW52GAggAygLMi8uY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94UmVxdWVzdC5FbnZFbnRyeRJCChNnaXRodWJfaW5zdGFsbGF0aW9uGAkgASgLMiUuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94SW5zdGFsbGF0aW9uEhEKCWZvbGRlcl9pZBgKIAEoCRIQCghmaWxlX2lkcxgLIAMoCRI5CgxpbnB1dF9ncmFudHMYDCADKAsyIy5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hJbnB1dEdyYW50EiUKGGV4cGVjdGVkX3N5c3RlbV9idWlsZF9pZBgOIAEoCUgCiAEBEhoKDXJvb3RfZGlza19naWIYDyABKA1IA4gBARoqCghFbnZFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgoKCHRlbXBsYXRlQg4KDF90dGxfc2Vjb25kc0IbChlfZXhwZWN0ZWRfc3lzdGVtX2J1aWxkX2lkQhAKDl9yb290X2Rpc2tfZ2liIrABChdTYW5kYm94UmVwb3NpdG9yeVJlc3VsdBILCgN1cmwYASABKAkSEwoGYnJhbmNoGAIgASgJSACIAQESGQoMY2hlY2tvdXRfc2hhGAMgASgJSAGIAQESEQoEcGF0aBgEIAEoCUgCiAEBEhQKB3dhcm5pbmcYBSABKAlIA4gBAUIJCgdfYnJhbmNoQg8KDV9jaGVja291dF9zaGFCBwoFX3BhdGhCCgoIX3dhcm5pbmci1gEKE1NhbmRib3hMYXVuY2hSZXN1bHQSPwoMY2xvbmVkX3JlcG9zGAEgAygLMikuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94UmVwb3NpdG9yeVJlc3VsdBIbCg53b3Jrc3BhY2VfcGF0aBgCIAEoCUgAiAEBEh4KEXdvcmtzcGFjZV93YXJuaW5nGAMgASgJSAGIAQESGAoQaW5wdXRfZmlsZV9wYXRocxgEIAMoCUIRCg9fd29ya3NwYWNlX3BhdGhCFAoSX3dvcmtzcGFjZV93YXJuaW5nInEKDFNhbmRib3hSZWFkeRIqCgdzYW5kYm94GAEgASgLMhkuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94EjUKBmxhdW5jaBgCIAEoCzIlLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveExhdW5jaFJlc3VsdCLNAQoVQ3JlYXRlU2FuZGJveFJlc3BvbnNlEiwKB3BlbmRpbmcYASABKAsyGS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hIABIvCgVyZWFkeRgCIAEoCzIeLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFJlYWR5SAASSgoTcHJlcGFyaW5nX3dvcmtzcGFjZRgDIAEoCzIrLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFByZXBhcmluZ1dvcmtzcGFjZUgAQgkKB291dGNvbWUiJwoRR2V0U2FuZGJveFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSJAChJHZXRTYW5kYm94UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCJWChRMaXN0U2FuZGJveGVzUmVxdWVzdBIXCg9vcmdhbml6YXRpb25faWQYASABKAkSEQoJcGFnZV9zaXplGAIgASgNEhIKCnBhZ2VfdG9rZW4YAyABKAkiXgoVTGlzdFNhbmRib3hlc1Jlc3BvbnNlEiwKCXNhbmRib3hlcxgBIAMoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiKgoURGVsZXRlU2FuZGJveFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSJDChVEZWxldGVTYW5kYm94UmVzcG9uc2USKgoHc2FuZGJveBgBIAEoCzIZLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveCIqChRSZXRhaW5TYW5kYm94UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJIkMKFVJldGFpblNhbmRib3hSZXNwb25zZRIqCgdzYW5kYm94GAEgASgLMhkuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94IigKEldha2VTYW5kYm94UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJIhUKE1dha2VTYW5kYm94UmVzcG9uc2UiLQoXRW5zdXJlU2FuZGJveENjcFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSI4ChhFbnN1cmVTYW5kYm94Q2NwUmVzcG9uc2USEgoFcmVhZHkYASABKAhIAIgBAUIICgZfcmVhZHkieQocQ3JlYXRlQXV0b21hdGlvbkdyYW50UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEg0KBXNjb3BlGAIgASgJEh8KEmV4cGlyZXNfaW5fc2Vjb25kcxgDIAEoDUgAiAEBQhUKE19leHBpcmVzX2luX3NlY29uZHMikwEKHUNyZWF0ZUF1dG9tYXRpb25HcmFudFJlc3BvbnNlEhAKCGdyYW50X2lkGAEgASgJEhIKCnNhbmRib3hfaWQYAiABKAkSFwoPb3JnYW5pemF0aW9uX2lkGAMgASgJEhAKCGFjdG9yX2lkGAQgASgJEhIKCnNlcnZpY2VfaWQYBSABKAkSDQoFc2NvcGUYBiABKAkiUwocQWNjZXNzQXV0b21hdGlvbkdyYW50UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEhAKCGdyYW50X2lkGAIgASgJEg0KBXNjb3BlGAMgASgJIksKHUFjY2Vzc0F1dG9tYXRpb25HcmFudFJlc3BvbnNlEioKB3NhbmRib3gYASABKAsyGS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3giRAocUmV2b2tlQXV0b21hdGlvbkdyYW50UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEhAKCGdyYW50X2lkGAIgASgJIh8KHVJldm9rZUF1dG9tYXRpb25HcmFudFJlc3BvbnNlIloKHFJldm9rZUF1dG9tYXRpb25TY29wZVJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIXCg9vcmdhbml6YXRpb25faWQYAiABKAkSDQoFc2NvcGUYAyABKAkiHwodUmV2b2tlQXV0b21hdGlvblNjb3BlUmVzcG9uc2UiZwoXUmVsZWFzZVBlZXJTY29wZVJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIXCg9vcmdhbml6YXRpb25faWQYAiABKAkSEAoIYWN0b3JfaWQYAyABKAkSDQoFc2NvcGUYBCABKAkiGgoYUmVsZWFzZVBlZXJTY29wZVJlc3BvbnNlIjUKHlJlc29sdmVTYW5kYm94QmFzZUJ1aWxkUmVxdWVzdBITCgt0ZW1wbGF0ZV9pZBgBIAEoCSJICh9SZXNvbHZlU2FuZGJveEJhc2VCdWlsZFJlc3BvbnNlEhMKC3RlbXBsYXRlX2lkGAEgASgJEhAKCGJ1aWxkX2lkGAIgASgJImkKGEVudmlyb25tZW50QnVpbGRQYWNrYWdlcxILCgNhcHQYASADKAkSCwoDcGlwGAIgAygJEgsKA25wbRgDIAMoCRINCgVjYXJnbxgEIAMoCRILCgNnZW0YBSADKAkSCgoCZ28YBiADKAki1QEKH0FwcGx5RW52aXJvbm1lbnRUZW1wbGF0ZVJlcXVlc3QSFwoPb3JnYW5pemF0aW9uX2lkGAEgASgJEhYKDmVudmlyb25tZW50X2lkGAIgASgJEgwKBGJhc2UYAyABKAkSDAoEdmNwdRgEIAEoDRIRCgltZW1vcnlfbWIYBSABKA0SPAoIcGFja2FnZXMYBiABKAsyKi5jbHVzdGVyLmluZnJhLnYxLkVudmlyb25tZW50QnVpbGRQYWNrYWdlcxIUCgxidWlsZF9zY3JpcHQYByABKAkiSQogQXBwbHlFbnZpcm9ubWVudFRlbXBsYXRlUmVzcG9uc2USEwoLdGVtcGxhdGVfaWQYASABKAkSEAoIYnVpbGRfaWQYAiABKAkiTwoiR2V0RW52aXJvbm1lbnRUZW1wbGF0ZUJ1aWxkUmVxdWVzdBIXCg9vcmdhbml6YXRpb25faWQYASABKAkSEAoIYnVpbGRfaWQYAiABKAki0wEKI0dldEVudmlyb25tZW50VGVtcGxhdGVCdWlsZFJlc3BvbnNlEhcKD29yZ2FuaXphdGlvbl9pZBgBIAEoCRIQCghidWlsZF9pZBgCIAEoCRI2CgVzdGF0ZRgDIAEoDjInLmNsdXN0ZXIuaW5mcmEudjEuRW52aXJvbm1lbnRCdWlsZFN0YXRlEhcKCmVycm9yX2NvZGUYBCABKAlIAIgBARIOCgZvdXRwdXQYBSABKAkSEQoJdHJ1bmNhdGVkGAYgASgIQg0KC19lcnJvcl9jb2RlIn0KIFJldGlyZUVudmlyb25tZW50VGVtcGxhdGVSZXF1ZXN0EhcKD29yZ2FuaXphdGlvbl9pZBgBIAEoCRIWCg5lbnZpcm9ubWVudF9pZBgCIAEoCRIYCgt0ZW1wbGF0ZV9pZBgDIAEoCUgAiAEBQg4KDF90ZW1wbGF0ZV9pZCIjCiFSZXRpcmVFbnZpcm9ubWVudFRlbXBsYXRlUmVzcG9uc2UikQEKFUV4ZWN1dGVTYW5kYm94UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEg8KB2NvbW1hbmQYAiABKAkSDAoEYXJncxgDIAMoCRITCgt3b3JraW5nX2RpchgEIAEoCRIcCg90aW1lb3V0X3NlY29uZHMYBSABKANIAIgBAUISChBfdGltZW91dF9zZWNvbmRzIn0KFkV4ZWN1dGVTYW5kYm94UmVzcG9uc2USDgoGc3Rkb3V0GAEgASgJEg4KBnN0ZGVychgCIAEoCRIRCglleGl0X2NvZGUYAyABKAUSDQoFZXJyb3IYBCABKAkSDwoHdGltZW91dBgFIAEoCBIQCghkdXJhdGlvbhgGIAEoCSI7ChdMaXN0U2FuZGJveEZpbGVzUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEgwKBHBhdGgYAiABKAkiTwoVU2FuZGJveFdvcmtzcGFjZUVudHJ5EgwKBG5hbWUYASABKAkSDAoEcGF0aBgCIAEoCRIMCgRraW5kGAMgASgJEgwKBHNpemUYBCABKAQidQoYTGlzdFNhbmRib3hGaWxlc1Jlc3BvbnNlEgwKBHBhdGgYASABKAkSOAoHZW50cmllcxgCIAMoCzInLmNsdXN0ZXIuaW5mcmEudjEuU2FuZGJveFdvcmtzcGFjZUVudHJ5EhEKCXRydW5jYXRlZBgDIAEoCCI6ChZSZWFkU2FuZGJveEZpbGVSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSDAoEcGF0aBgCIAEoCSJZChdSZWFkU2FuZGJveEZpbGVSZXNwb25zZRIMCgRwYXRoGAEgASgJEg8KB2NvbnRlbnQYAiABKAkSDAoEc2l6ZRgDIAEoBBIRCgl0cnVuY2F0ZWQYBCABKAgiVwoeQ3JlYXRlU2FuZGJveFBvcnRBY2Nlc3NSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSDAoEcG9ydBgCIAEoCRITCgt0dGxfc2Vjb25kcxgDIAEoAyJWCh9DcmVhdGVTYW5kYm94UG9ydEFjY2Vzc1Jlc3BvbnNlEhAKCGVuZHBvaW50GAEgASgJEg0KBXRva2VuGAIgASgJEhIKCmV4cGlyZXNfYXQYAyABKAkiaAocQWNxdWlyZVNhbmRib3hDb250cm9sUmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEhAKCGxlYXNlX2lkGAIgASgJEg0KBXRva2VuGAMgASgJEhMKC3R0bF9zZWNvbmRzGAQgASgDInUKHUFjcXVpcmVTYW5kYm94Q29udHJvbFJlc3BvbnNlEhAKCGxlYXNlX2lkGAEgASgJEg0KBWZlbmNlGAIgASgDEhAKCGVuZHBvaW50GAMgASgJEg0KBXRva2VuGAQgASgJEhIKCmV4cGlyZXNfYXQYBSABKAkiZgoaUmVuZXdTYW5kYm94Q29udHJvbFJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIQCghsZWFzZV9pZBgCIAEoCRINCgVmZW5jZRgDIAEoAxITCgt0dGxfc2Vjb25kcxgEIAEoAyIxChtSZW5ld1NhbmRib3hDb250cm9sUmVzcG9uc2USEgoKZXhwaXJlc19hdBgBIAEoCSJTChxSZWxlYXNlU2FuZGJveENvbnRyb2xSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSEAoIbGVhc2VfaWQYAiABKAkSDQoFZmVuY2UYAyABKAMiHwodUmVsZWFzZVNhbmRib3hDb250cm9sUmVzcG9uc2UiIgoSU2FuZGJveEVycm9yRGV0YWlsEgwKBGNvZGUYASABKAkiTQoYVXBsb2FkU2FuZGJveEZpbGVSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSDAoEcGF0aBgCIAEoCRIPCgdjb250ZW50GAMgASgMIhsKGVVwbG9hZFNhbmRib3hGaWxlUmVzcG9uc2UiPgoaRG93bmxvYWRTYW5kYm94RmlsZVJlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi4KG0Rvd25sb2FkU2FuZGJveEZpbGVSZXNwb25zZRIPCgdjb250ZW50GAEgASgMIiwKDlNhbmRib3hQdHlTaXplEgwKBHJvd3MYASABKA0SDAoEY29scxgCIAEoDSJtCg9TYW5kYm94UHR5U3RhcnQSDwoHcHJvZ3JhbRgBIAEoCRIMCgRhcmdzGAIgAygJEgsKA2N3ZBgDIAEoCRIuCgRzaXplGAQgASgLMiAuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94UHR5U2l6ZSLFAQoYQ29ubmVjdFNhbmRib3hQdHlSZXF1ZXN0EhIKCnNhbmRib3hfaWQYASABKAkSMgoFc3RhcnQYAiABKAsyIS5jbHVzdGVyLmluZnJhLnYxLlNhbmRib3hQdHlTdGFydEgAEhMKCWF0dGFjaF9pZBgDIAEoCUgAEg8KBWlucHV0GAQgASgMSAASMgoGcmVzaXplGAUgASgLMiAuY2x1c3Rlci5pbmZyYS52MS5TYW5kYm94UHR5U2l6ZUgAQgcKBWZyYW1lImEKGUNvbm5lY3RTYW5kYm94UHR5UmVzcG9uc2USFAoKc2Vzc2lvbl9pZBgBIAEoCUgAEhAKBm91dHB1dBgCIAEoDEgAEhMKCWV4aXRfY29kZRgDIAEoBUgAQgcKBWZyYW1lIiwKFkxpc3RTYW5kYm94UHR5c1JlcXVlc3QSEgoKc2FuZGJveF9pZBgBIAEoCSIuChdMaXN0U2FuZGJveFB0eXNSZXNwb25zZRITCgtzZXNzaW9uX2lkcxgBIAMoCSJEChpUZXJtaW5hdGVTYW5kYm94UHR5UmVxdWVzdBISCgpzYW5kYm94X2lkGAEgASgJEhIKCnNlc3Npb25faWQYAiABKAkiHQobVGVybWluYXRlU2FuZGJveFB0eVJlc3BvbnNlKr4BCg1TYW5kYm94U3RhdHVzEh4KGlNBTkRCT1hfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGwoXU0FOREJPWF9TVEFUVVNfQ1JFQVRJTkcQARIaChZTQU5EQk9YX1NUQVRVU19SVU5OSU5HEAISHQoZU0FOREJPWF9TVEFUVVNfREVTVFJPWUlORxADEhoKFlNBTkRCT1hfU1RBVFVTX0RFTEVURUQQBBIZChVTQU5EQk9YX1NUQVRVU19GQUlMRUQQBSqgAgoVRW52aXJvbm1lbnRCdWlsZFN0YXRlEicKI0VOVklST05NRU5UX0JVSUxEX1NUQVRFX1VOU1BFQ0lGSUVEEAASIgoeRU5WSVJPTk1FTlRfQlVJTERfU1RBVEVfUVVFVUVEEAESJAogRU5WSVJPTk1FTlRfQlVJTERfU1RBVEVfQlVJTERJTkcQAhImCiJFTlZJUk9OTUVOVF9CVUlMRF9TVEFURV9DQU5DRUxMSU5HEAMSJQohRU5WSVJPTk1FTlRfQlVJTERfU1RBVEVfQ0FOQ0VMTEVEEAQSIgoeRU5WSVJPTk1FTlRfQlVJTERfU1RBVEVfRkFJTEVEEAUSIQodRU5WSVJPTk1FTlRfQlVJTERfU1RBVEVfUkVBRFkQBjLJGgoOU2FuZGJveFNlcnZpY2USYAoNQ3JlYXRlU2FuZGJveBImLmNsdXN0ZXIuaW5mcmEudjEuQ3JlYXRlU2FuZGJveFJlcXVlc3QaJy5jbHVzdGVyLmluZnJhLnYxLkNyZWF0ZVNhbmRib3hSZXNwb25zZRJsChFDcmVhdGVTYW5kYm94T25jZRIqLmNsdXN0ZXIuaW5mcmEudjEuQ3JlYXRlU2FuZGJveE9uY2VSZXF1ZXN0GisuY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94T25jZVJlc3BvbnNlEmYKD0dldFNhbmRib3hCeUtleRIoLmNsdXN0ZXIuaW5mcmEudjEuR2V0U2FuZGJveEJ5S2V5UmVxdWVzdBopLmNsdXN0ZXIuaW5mcmEudjEuR2V0U2FuZGJveEJ5S2V5UmVzcG9uc2USVwoKR2V0U2FuZGJveBIjLmNsdXN0ZXIuaW5mcmEudjEuR2V0U2FuZGJveFJlcXVlc3QaJC5jbHVzdGVyLmluZnJhLnYxLkdldFNhbmRib3hSZXNwb25zZRJgCg1MaXN0U2FuZGJveGVzEiYuY2x1c3Rlci5pbmZyYS52MS5MaXN0U2FuZGJveGVzUmVxdWVzdBonLmNsdXN0ZXIuaW5mcmEudjEuTGlzdFNhbmRib3hlc1Jlc3BvbnNlEmAKDURlbGV0ZVNhbmRib3gSJi5jbHVzdGVyLmluZnJhLnYxLkRlbGV0ZVNhbmRib3hSZXF1ZXN0GicuY2x1c3Rlci5pbmZyYS52MS5EZWxldGVTYW5kYm94UmVzcG9uc2USYAoNUmV0YWluU2FuZGJveBImLmNsdXN0ZXIuaW5mcmEudjEuUmV0YWluU2FuZGJveFJlcXVlc3QaJy5jbHVzdGVyLmluZnJhLnYxLlJldGFpblNhbmRib3hSZXNwb25zZRJaCgtXYWtlU2FuZGJveBIkLmNsdXN0ZXIuaW5mcmEudjEuV2FrZVNhbmRib3hSZXF1ZXN0GiUuY2x1c3Rlci5pbmZyYS52MS5XYWtlU2FuZGJveFJlc3BvbnNlEmkKEEVuc3VyZVNhbmRib3hDY3ASKS5jbHVzdGVyLmluZnJhLnYxLkVuc3VyZVNhbmRib3hDY3BSZXF1ZXN0GiouY2x1c3Rlci5pbmZyYS52MS5FbnN1cmVTYW5kYm94Q2NwUmVzcG9uc2USeAoVQ3JlYXRlQXV0b21hdGlvbkdyYW50Ei4uY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVBdXRvbWF0aW9uR3JhbnRSZXF1ZXN0Gi8uY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVBdXRvbWF0aW9uR3JhbnRSZXNwb25zZRJ4ChVBY2Nlc3NBdXRvbWF0aW9uR3JhbnQSLi5jbHVzdGVyLmluZnJhLnYxLkFjY2Vzc0F1dG9tYXRpb25HcmFudFJlcXVlc3QaLy5jbHVzdGVyLmluZnJhLnYxLkFjY2Vzc0F1dG9tYXRpb25HcmFudFJlc3BvbnNlEngKFVJldm9rZUF1dG9tYXRpb25HcmFudBIuLmNsdXN0ZXIuaW5mcmEudjEuUmV2b2tlQXV0b21hdGlvbkdyYW50UmVxdWVzdBovLmNsdXN0ZXIuaW5mcmEudjEuUmV2b2tlQXV0b21hdGlvbkdyYW50UmVzcG9uc2USeAoVUmV2b2tlQXV0b21hdGlvblNjb3BlEi4uY2x1c3Rlci5pbmZyYS52MS5SZXZva2VBdXRvbWF0aW9uU2NvcGVSZXF1ZXN0Gi8uY2x1c3Rlci5pbmZyYS52MS5SZXZva2VBdXRvbWF0aW9uU2NvcGVSZXNwb25zZRJpChBSZWxlYXNlUGVlclNjb3BlEikuY2x1c3Rlci5pbmZyYS52MS5SZWxlYXNlUGVlclNjb3BlUmVxdWVzdBoqLmNsdXN0ZXIuaW5mcmEudjEuUmVsZWFzZVBlZXJTY29wZVJlc3BvbnNlEn4KF1Jlc29sdmVTYW5kYm94QmFzZUJ1aWxkEjAuY2x1c3Rlci5pbmZyYS52MS5SZXNvbHZlU2FuZGJveEJhc2VCdWlsZFJlcXVlc3QaMS5jbHVzdGVyLmluZnJhLnYxLlJlc29sdmVTYW5kYm94QmFzZUJ1aWxkUmVzcG9uc2USgQEKGEFwcGx5RW52aXJvbm1lbnRUZW1wbGF0ZRIxLmNsdXN0ZXIuaW5mcmEudjEuQXBwbHlFbnZpcm9ubWVudFRlbXBsYXRlUmVxdWVzdBoyLmNsdXN0ZXIuaW5mcmEudjEuQXBwbHlFbnZpcm9ubWVudFRlbXBsYXRlUmVzcG9uc2USigEKG0dldEVudmlyb25tZW50VGVtcGxhdGVCdWlsZBI0LmNsdXN0ZXIuaW5mcmEudjEuR2V0RW52aXJvbm1lbnRUZW1wbGF0ZUJ1aWxkUmVxdWVzdBo1LmNsdXN0ZXIuaW5mcmEudjEuR2V0RW52aXJvbm1lbnRUZW1wbGF0ZUJ1aWxkUmVzcG9uc2UShAEKGVJldGlyZUVudmlyb25tZW50VGVtcGxhdGUSMi5jbHVzdGVyLmluZnJhLnYxLlJldGlyZUVudmlyb25tZW50VGVtcGxhdGVSZXF1ZXN0GjMuY2x1c3Rlci5pbmZyYS52MS5SZXRpcmVFbnZpcm9ubWVudFRlbXBsYXRlUmVzcG9uc2USYwoORXhlY3V0ZVNhbmRib3gSJy5jbHVzdGVyLmluZnJhLnYxLkV4ZWN1dGVTYW5kYm94UmVxdWVzdBooLmNsdXN0ZXIuaW5mcmEudjEuRXhlY3V0ZVNhbmRib3hSZXNwb25zZRJwChFDb25uZWN0U2FuZGJveFB0eRIqLmNsdXN0ZXIuaW5mcmEudjEuQ29ubmVjdFNhbmRib3hQdHlSZXF1ZXN0GisuY2x1c3Rlci5pbmZyYS52MS5Db25uZWN0U2FuZGJveFB0eVJlc3BvbnNlKAEwARJmCg9MaXN0U2FuZGJveFB0eXMSKC5jbHVzdGVyLmluZnJhLnYxLkxpc3RTYW5kYm94UHR5c1JlcXVlc3QaKS5jbHVzdGVyLmluZnJhLnYxLkxpc3RTYW5kYm94UHR5c1Jlc3BvbnNlEnIKE1Rlcm1pbmF0ZVNhbmRib3hQdHkSLC5jbHVzdGVyLmluZnJhLnYxLlRlcm1pbmF0ZVNhbmRib3hQdHlSZXF1ZXN0Gi0uY2x1c3Rlci5pbmZyYS52MS5UZXJtaW5hdGVTYW5kYm94UHR5UmVzcG9uc2USaQoQTGlzdFNhbmRib3hGaWxlcxIpLmNsdXN0ZXIuaW5mcmEudjEuTGlzdFNhbmRib3hGaWxlc1JlcXVlc3QaKi5jbHVzdGVyLmluZnJhLnYxLkxpc3RTYW5kYm94RmlsZXNSZXNwb25zZRJyChNEb3dubG9hZFNhbmRib3hGaWxlEiwuY2x1c3Rlci5pbmZyYS52MS5Eb3dubG9hZFNhbmRib3hGaWxlUmVxdWVzdBotLmNsdXN0ZXIuaW5mcmEudjEuRG93bmxvYWRTYW5kYm94RmlsZVJlc3BvbnNlEmwKEVVwbG9hZFNhbmRib3hGaWxlEiouY2x1c3Rlci5pbmZyYS52MS5VcGxvYWRTYW5kYm94RmlsZVJlcXVlc3QaKy5jbHVzdGVyLmluZnJhLnYxLlVwbG9hZFNhbmRib3hGaWxlUmVzcG9uc2USZgoPUmVhZFNhbmRib3hGaWxlEiguY2x1c3Rlci5pbmZyYS52MS5SZWFkU2FuZGJveEZpbGVSZXF1ZXN0GikuY2x1c3Rlci5pbmZyYS52MS5SZWFkU2FuZGJveEZpbGVSZXNwb25zZRJ+ChdDcmVhdGVTYW5kYm94UG9ydEFjY2VzcxIwLmNsdXN0ZXIuaW5mcmEudjEuQ3JlYXRlU2FuZGJveFBvcnRBY2Nlc3NSZXF1ZXN0GjEuY2x1c3Rlci5pbmZyYS52MS5DcmVhdGVTYW5kYm94UG9ydEFjY2Vzc1Jlc3BvbnNlEngKFUFjcXVpcmVTYW5kYm94Q29udHJvbBIuLmNsdXN0ZXIuaW5mcmEudjEuQWNxdWlyZVNhbmRib3hDb250cm9sUmVxdWVzdBovLmNsdXN0ZXIuaW5mcmEudjEuQWNxdWlyZVNhbmRib3hDb250cm9sUmVzcG9uc2UScgoTUmVuZXdTYW5kYm94Q29udHJvbBIsLmNsdXN0ZXIuaW5mcmEudjEuUmVuZXdTYW5kYm94Q29udHJvbFJlcXVlc3QaLS5jbHVzdGVyLmluZnJhLnYxLlJlbmV3U2FuZGJveENvbnRyb2xSZXNwb25zZRJ4ChVSZWxlYXNlU2FuZGJveENvbnRyb2wSLi5jbHVzdGVyLmluZnJhLnYxLlJlbGVhc2VTYW5kYm94Q29udHJvbFJlcXVlc3QaLy5jbHVzdGVyLmluZnJhLnYxLlJlbGVhc2VTYW5kYm94Q29udHJvbFJlc3BvbnNlYgZwcm90bzM");
 
 /**
  * @generated from message cluster.infra.v1.Sandbox
@@ -816,6 +816,574 @@ export const RetainSandboxResponseSchema: GenMessage<RetainSandboxResponse> = /*
   messageDesc(file_cluster_infra_v1_sandbox, 24);
 
 /**
+ * @generated from message cluster.infra.v1.WakeSandboxRequest
+ */
+export type WakeSandboxRequest = Message<"cluster.infra.v1.WakeSandboxRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.WakeSandboxRequest.
+ * Use `create(WakeSandboxRequestSchema)` to create a new message.
+ */
+export const WakeSandboxRequestSchema: GenMessage<WakeSandboxRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 25);
+
+/**
+ * @generated from message cluster.infra.v1.WakeSandboxResponse
+ */
+export type WakeSandboxResponse = Message<"cluster.infra.v1.WakeSandboxResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.WakeSandboxResponse.
+ * Use `create(WakeSandboxResponseSchema)` to create a new message.
+ */
+export const WakeSandboxResponseSchema: GenMessage<WakeSandboxResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 26);
+
+/**
+ * @generated from message cluster.infra.v1.EnsureSandboxCcpRequest
+ */
+export type EnsureSandboxCcpRequest = Message<"cluster.infra.v1.EnsureSandboxCcpRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.EnsureSandboxCcpRequest.
+ * Use `create(EnsureSandboxCcpRequestSchema)` to create a new message.
+ */
+export const EnsureSandboxCcpRequestSchema: GenMessage<EnsureSandboxCcpRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 27);
+
+/**
+ * @generated from message cluster.infra.v1.EnsureSandboxCcpResponse
+ */
+export type EnsureSandboxCcpResponse = Message<"cluster.infra.v1.EnsureSandboxCcpResponse"> & {
+  /**
+   * False means delivery is pending. Poll the same operation until ready.
+   * Absence is an invalid response.
+   *
+   * @generated from field: optional bool ready = 1;
+   */
+  ready?: boolean | undefined;
+};
+
+/**
+ * Describes the message cluster.infra.v1.EnsureSandboxCcpResponse.
+ * Use `create(EnsureSandboxCcpResponseSchema)` to create a new message.
+ */
+export const EnsureSandboxCcpResponseSchema: GenMessage<EnsureSandboxCcpResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 28);
+
+/**
+ * @generated from message cluster.infra.v1.CreateAutomationGrantRequest
+ */
+export type CreateAutomationGrantRequest = Message<"cluster.infra.v1.CreateAutomationGrantRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * routine:<id>, group_member:<id>, peer:<id> or voice:<id>.
+   *
+   * @generated from field: string scope = 2;
+   */
+  scope: string;
+
+  /**
+   * Required for voice (1 through 3600), omitted for all other purposes.
+   *
+   * @generated from field: optional uint32 expires_in_seconds = 3;
+   */
+  expiresInSeconds?: number | undefined;
+};
+
+/**
+ * Describes the message cluster.infra.v1.CreateAutomationGrantRequest.
+ * Use `create(CreateAutomationGrantRequestSchema)` to create a new message.
+ */
+export const CreateAutomationGrantRequestSchema: GenMessage<CreateAutomationGrantRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 29);
+
+/**
+ * @generated from message cluster.infra.v1.CreateAutomationGrantResponse
+ */
+export type CreateAutomationGrantResponse = Message<"cluster.infra.v1.CreateAutomationGrantResponse"> & {
+  /**
+   * @generated from field: string grant_id = 1;
+   */
+  grantId: string;
+
+  /**
+   * @generated from field: string sandbox_id = 2;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string organization_id = 3;
+   */
+  organizationId: string;
+
+  /**
+   * @generated from field: string actor_id = 4;
+   */
+  actorId: string;
+
+  /**
+   * @generated from field: string service_id = 5;
+   */
+  serviceId: string;
+
+  /**
+   * @generated from field: string scope = 6;
+   */
+  scope: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.CreateAutomationGrantResponse.
+ * Use `create(CreateAutomationGrantResponseSchema)` to create a new message.
+ */
+export const CreateAutomationGrantResponseSchema: GenMessage<CreateAutomationGrantResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 30);
+
+/**
+ * @generated from message cluster.infra.v1.AccessAutomationGrantRequest
+ */
+export type AccessAutomationGrantRequest = Message<"cluster.infra.v1.AccessAutomationGrantRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string grant_id = 2;
+   */
+  grantId: string;
+
+  /**
+   * @generated from field: string scope = 3;
+   */
+  scope: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.AccessAutomationGrantRequest.
+ * Use `create(AccessAutomationGrantRequestSchema)` to create a new message.
+ */
+export const AccessAutomationGrantRequestSchema: GenMessage<AccessAutomationGrantRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 31);
+
+/**
+ * @generated from message cluster.infra.v1.AccessAutomationGrantResponse
+ */
+export type AccessAutomationGrantResponse = Message<"cluster.infra.v1.AccessAutomationGrantResponse"> & {
+  /**
+   * @generated from field: cluster.infra.v1.Sandbox sandbox = 1;
+   */
+  sandbox?: Sandbox | undefined;
+};
+
+/**
+ * Describes the message cluster.infra.v1.AccessAutomationGrantResponse.
+ * Use `create(AccessAutomationGrantResponseSchema)` to create a new message.
+ */
+export const AccessAutomationGrantResponseSchema: GenMessage<AccessAutomationGrantResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 32);
+
+/**
+ * @generated from message cluster.infra.v1.RevokeAutomationGrantRequest
+ */
+export type RevokeAutomationGrantRequest = Message<"cluster.infra.v1.RevokeAutomationGrantRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string grant_id = 2;
+   */
+  grantId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.RevokeAutomationGrantRequest.
+ * Use `create(RevokeAutomationGrantRequestSchema)` to create a new message.
+ */
+export const RevokeAutomationGrantRequestSchema: GenMessage<RevokeAutomationGrantRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 33);
+
+/**
+ * @generated from message cluster.infra.v1.RevokeAutomationGrantResponse
+ */
+export type RevokeAutomationGrantResponse = Message<"cluster.infra.v1.RevokeAutomationGrantResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.RevokeAutomationGrantResponse.
+ * Use `create(RevokeAutomationGrantResponseSchema)` to create a new message.
+ */
+export const RevokeAutomationGrantResponseSchema: GenMessage<RevokeAutomationGrantResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 34);
+
+/**
+ * @generated from message cluster.infra.v1.RevokeAutomationScopeRequest
+ */
+export type RevokeAutomationScopeRequest = Message<"cluster.infra.v1.RevokeAutomationScopeRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string organization_id = 2;
+   */
+  organizationId: string;
+
+  /**
+   * @generated from field: string scope = 3;
+   */
+  scope: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.RevokeAutomationScopeRequest.
+ * Use `create(RevokeAutomationScopeRequestSchema)` to create a new message.
+ */
+export const RevokeAutomationScopeRequestSchema: GenMessage<RevokeAutomationScopeRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 35);
+
+/**
+ * @generated from message cluster.infra.v1.RevokeAutomationScopeResponse
+ */
+export type RevokeAutomationScopeResponse = Message<"cluster.infra.v1.RevokeAutomationScopeResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.RevokeAutomationScopeResponse.
+ * Use `create(RevokeAutomationScopeResponseSchema)` to create a new message.
+ */
+export const RevokeAutomationScopeResponseSchema: GenMessage<RevokeAutomationScopeResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 36);
+
+/**
+ * @generated from message cluster.infra.v1.ReleasePeerScopeRequest
+ */
+export type ReleasePeerScopeRequest = Message<"cluster.infra.v1.ReleasePeerScopeRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string organization_id = 2;
+   */
+  organizationId: string;
+
+  /**
+   * Identifies the creator of the grant. The caller authenticates via metadata.
+   *
+   * @generated from field: string actor_id = 3;
+   */
+  actorId: string;
+
+  /**
+   * @generated from field: string scope = 4;
+   */
+  scope: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ReleasePeerScopeRequest.
+ * Use `create(ReleasePeerScopeRequestSchema)` to create a new message.
+ */
+export const ReleasePeerScopeRequestSchema: GenMessage<ReleasePeerScopeRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 37);
+
+/**
+ * @generated from message cluster.infra.v1.ReleasePeerScopeResponse
+ */
+export type ReleasePeerScopeResponse = Message<"cluster.infra.v1.ReleasePeerScopeResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.ReleasePeerScopeResponse.
+ * Use `create(ReleasePeerScopeResponseSchema)` to create a new message.
+ */
+export const ReleasePeerScopeResponseSchema: GenMessage<ReleasePeerScopeResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 38);
+
+/**
+ * @generated from message cluster.infra.v1.ResolveSandboxBaseBuildRequest
+ */
+export type ResolveSandboxBaseBuildRequest = Message<"cluster.infra.v1.ResolveSandboxBaseBuildRequest"> & {
+  /**
+   * @generated from field: string template_id = 1;
+   */
+  templateId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ResolveSandboxBaseBuildRequest.
+ * Use `create(ResolveSandboxBaseBuildRequestSchema)` to create a new message.
+ */
+export const ResolveSandboxBaseBuildRequestSchema: GenMessage<ResolveSandboxBaseBuildRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 39);
+
+/**
+ * @generated from message cluster.infra.v1.ResolveSandboxBaseBuildResponse
+ */
+export type ResolveSandboxBaseBuildResponse = Message<"cluster.infra.v1.ResolveSandboxBaseBuildResponse"> & {
+  /**
+   * @generated from field: string template_id = 1;
+   */
+  templateId: string;
+
+  /**
+   * @generated from field: string build_id = 2;
+   */
+  buildId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ResolveSandboxBaseBuildResponse.
+ * Use `create(ResolveSandboxBaseBuildResponseSchema)` to create a new message.
+ */
+export const ResolveSandboxBaseBuildResponseSchema: GenMessage<ResolveSandboxBaseBuildResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 40);
+
+/**
+ * @generated from message cluster.infra.v1.EnvironmentBuildPackages
+ */
+export type EnvironmentBuildPackages = Message<"cluster.infra.v1.EnvironmentBuildPackages"> & {
+  /**
+   * @generated from field: repeated string apt = 1;
+   */
+  apt: string[];
+
+  /**
+   * @generated from field: repeated string pip = 2;
+   */
+  pip: string[];
+
+  /**
+   * @generated from field: repeated string npm = 3;
+   */
+  npm: string[];
+
+  /**
+   * @generated from field: repeated string cargo = 4;
+   */
+  cargo: string[];
+
+  /**
+   * @generated from field: repeated string gem = 5;
+   */
+  gem: string[];
+
+  /**
+   * @generated from field: repeated string go = 6;
+   */
+  go: string[];
+};
+
+/**
+ * Describes the message cluster.infra.v1.EnvironmentBuildPackages.
+ * Use `create(EnvironmentBuildPackagesSchema)` to create a new message.
+ */
+export const EnvironmentBuildPackagesSchema: GenMessage<EnvironmentBuildPackages> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 41);
+
+/**
+ * @generated from message cluster.infra.v1.ApplyEnvironmentTemplateRequest
+ */
+export type ApplyEnvironmentTemplateRequest = Message<"cluster.infra.v1.ApplyEnvironmentTemplateRequest"> & {
+  /**
+   * @generated from field: string organization_id = 1;
+   */
+  organizationId: string;
+
+  /**
+   * Immutable environment identifier used as the private template name.
+   *
+   * @generated from field: string environment_id = 2;
+   */
+  environmentId: string;
+
+  /**
+   * @generated from field: string base = 3;
+   */
+  base: string;
+
+  /**
+   * @generated from field: uint32 vcpu = 4;
+   */
+  vcpu: number;
+
+  /**
+   * @generated from field: uint32 memory_mb = 5;
+   */
+  memoryMb: number;
+
+  /**
+   * @generated from field: cluster.infra.v1.EnvironmentBuildPackages packages = 6;
+   */
+  packages?: EnvironmentBuildPackages | undefined;
+
+  /**
+   * @generated from field: string build_script = 7;
+   */
+  buildScript: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ApplyEnvironmentTemplateRequest.
+ * Use `create(ApplyEnvironmentTemplateRequestSchema)` to create a new message.
+ */
+export const ApplyEnvironmentTemplateRequestSchema: GenMessage<ApplyEnvironmentTemplateRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 42);
+
+/**
+ * @generated from message cluster.infra.v1.ApplyEnvironmentTemplateResponse
+ */
+export type ApplyEnvironmentTemplateResponse = Message<"cluster.infra.v1.ApplyEnvironmentTemplateResponse"> & {
+  /**
+   * @generated from field: string template_id = 1;
+   */
+  templateId: string;
+
+  /**
+   * @generated from field: string build_id = 2;
+   */
+  buildId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ApplyEnvironmentTemplateResponse.
+ * Use `create(ApplyEnvironmentTemplateResponseSchema)` to create a new message.
+ */
+export const ApplyEnvironmentTemplateResponseSchema: GenMessage<ApplyEnvironmentTemplateResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 43);
+
+/**
+ * @generated from message cluster.infra.v1.GetEnvironmentTemplateBuildRequest
+ */
+export type GetEnvironmentTemplateBuildRequest = Message<"cluster.infra.v1.GetEnvironmentTemplateBuildRequest"> & {
+  /**
+   * @generated from field: string organization_id = 1;
+   */
+  organizationId: string;
+
+  /**
+   * @generated from field: string build_id = 2;
+   */
+  buildId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.GetEnvironmentTemplateBuildRequest.
+ * Use `create(GetEnvironmentTemplateBuildRequestSchema)` to create a new message.
+ */
+export const GetEnvironmentTemplateBuildRequestSchema: GenMessage<GetEnvironmentTemplateBuildRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 44);
+
+/**
+ * @generated from message cluster.infra.v1.GetEnvironmentTemplateBuildResponse
+ */
+export type GetEnvironmentTemplateBuildResponse = Message<"cluster.infra.v1.GetEnvironmentTemplateBuildResponse"> & {
+  /**
+   * @generated from field: string organization_id = 1;
+   */
+  organizationId: string;
+
+  /**
+   * @generated from field: string build_id = 2;
+   */
+  buildId: string;
+
+  /**
+   * @generated from field: cluster.infra.v1.EnvironmentBuildState state = 3;
+   */
+  state: EnvironmentBuildState;
+
+  /**
+   * @generated from field: optional string error_code = 4;
+   */
+  errorCode?: string | undefined;
+
+  /**
+   * Build output is private to the authorized organization.
+   *
+   * @generated from field: string output = 5;
+   */
+  output: string;
+
+  /**
+   * @generated from field: bool truncated = 6;
+   */
+  truncated: boolean;
+};
+
+/**
+ * Describes the message cluster.infra.v1.GetEnvironmentTemplateBuildResponse.
+ * Use `create(GetEnvironmentTemplateBuildResponseSchema)` to create a new message.
+ */
+export const GetEnvironmentTemplateBuildResponseSchema: GenMessage<GetEnvironmentTemplateBuildResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 45);
+
+/**
+ * @generated from message cluster.infra.v1.RetireEnvironmentTemplateRequest
+ */
+export type RetireEnvironmentTemplateRequest = Message<"cluster.infra.v1.RetireEnvironmentTemplateRequest"> & {
+  /**
+   * @generated from field: string organization_id = 1;
+   */
+  organizationId: string;
+
+  /**
+   * @generated from field: string environment_id = 2;
+   */
+  environmentId: string;
+
+  /**
+   * Match the saved receipt when present. After a lost apply response, look
+   * up the exact environment name within the organization. Absence is success
+   * only when recovering by name and the definition does not exist.
+   *
+   * @generated from field: optional string template_id = 3;
+   */
+  templateId?: string | undefined;
+};
+
+/**
+ * Describes the message cluster.infra.v1.RetireEnvironmentTemplateRequest.
+ * Use `create(RetireEnvironmentTemplateRequestSchema)` to create a new message.
+ */
+export const RetireEnvironmentTemplateRequestSchema: GenMessage<RetireEnvironmentTemplateRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 46);
+
+/**
+ * @generated from message cluster.infra.v1.RetireEnvironmentTemplateResponse
+ */
+export type RetireEnvironmentTemplateResponse = Message<"cluster.infra.v1.RetireEnvironmentTemplateResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.RetireEnvironmentTemplateResponse.
+ * Use `create(RetireEnvironmentTemplateResponseSchema)` to create a new message.
+ */
+export const RetireEnvironmentTemplateResponseSchema: GenMessage<RetireEnvironmentTemplateResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 47);
+
+/**
  * Buffered foreground execution only. Nonzero exit is a successful RPC result.
  *
  * @generated from message cluster.infra.v1.ExecuteSandboxRequest
@@ -852,7 +1420,7 @@ export type ExecuteSandboxRequest = Message<"cluster.infra.v1.ExecuteSandboxRequ
  * Use `create(ExecuteSandboxRequestSchema)` to create a new message.
  */
 export const ExecuteSandboxRequestSchema: GenMessage<ExecuteSandboxRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 25);
+  messageDesc(file_cluster_infra_v1_sandbox, 48);
 
 /**
  * @generated from message cluster.infra.v1.ExecuteSandboxResponse
@@ -894,7 +1462,7 @@ export type ExecuteSandboxResponse = Message<"cluster.infra.v1.ExecuteSandboxRes
  * Use `create(ExecuteSandboxResponseSchema)` to create a new message.
  */
 export const ExecuteSandboxResponseSchema: GenMessage<ExecuteSandboxResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 26);
+  messageDesc(file_cluster_infra_v1_sandbox, 49);
 
 /**
  * @generated from message cluster.infra.v1.ListSandboxFilesRequest
@@ -916,7 +1484,7 @@ export type ListSandboxFilesRequest = Message<"cluster.infra.v1.ListSandboxFiles
  * Use `create(ListSandboxFilesRequestSchema)` to create a new message.
  */
 export const ListSandboxFilesRequestSchema: GenMessage<ListSandboxFilesRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 27);
+  messageDesc(file_cluster_infra_v1_sandbox, 50);
 
 /**
  * @generated from message cluster.infra.v1.SandboxWorkspaceEntry
@@ -948,7 +1516,7 @@ export type SandboxWorkspaceEntry = Message<"cluster.infra.v1.SandboxWorkspaceEn
  * Use `create(SandboxWorkspaceEntrySchema)` to create a new message.
  */
 export const SandboxWorkspaceEntrySchema: GenMessage<SandboxWorkspaceEntry> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 28);
+  messageDesc(file_cluster_infra_v1_sandbox, 51);
 
 /**
  * @generated from message cluster.infra.v1.ListSandboxFilesResponse
@@ -975,7 +1543,7 @@ export type ListSandboxFilesResponse = Message<"cluster.infra.v1.ListSandboxFile
  * Use `create(ListSandboxFilesResponseSchema)` to create a new message.
  */
 export const ListSandboxFilesResponseSchema: GenMessage<ListSandboxFilesResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 29);
+  messageDesc(file_cluster_infra_v1_sandbox, 52);
 
 /**
  * @generated from message cluster.infra.v1.ReadSandboxFileRequest
@@ -997,7 +1565,7 @@ export type ReadSandboxFileRequest = Message<"cluster.infra.v1.ReadSandboxFileRe
  * Use `create(ReadSandboxFileRequestSchema)` to create a new message.
  */
 export const ReadSandboxFileRequestSchema: GenMessage<ReadSandboxFileRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 30);
+  messageDesc(file_cluster_infra_v1_sandbox, 53);
 
 /**
  * Confined UTF-8 workspace preview, not a general file download.
@@ -1031,7 +1599,7 @@ export type ReadSandboxFileResponse = Message<"cluster.infra.v1.ReadSandboxFileR
  * Use `create(ReadSandboxFileResponseSchema)` to create a new message.
  */
 export const ReadSandboxFileResponseSchema: GenMessage<ReadSandboxFileResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 31);
+  messageDesc(file_cluster_infra_v1_sandbox, 54);
 
 /**
  * @generated from message cluster.infra.v1.CreateSandboxPortAccessRequest
@@ -1058,7 +1626,7 @@ export type CreateSandboxPortAccessRequest = Message<"cluster.infra.v1.CreateSan
  * Use `create(CreateSandboxPortAccessRequestSchema)` to create a new message.
  */
 export const CreateSandboxPortAccessRequestSchema: GenMessage<CreateSandboxPortAccessRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 32);
+  messageDesc(file_cluster_infra_v1_sandbox, 55);
 
 /**
  * @generated from message cluster.infra.v1.CreateSandboxPortAccessResponse
@@ -1085,7 +1653,7 @@ export type CreateSandboxPortAccessResponse = Message<"cluster.infra.v1.CreateSa
  * Use `create(CreateSandboxPortAccessResponseSchema)` to create a new message.
  */
 export const CreateSandboxPortAccessResponseSchema: GenMessage<CreateSandboxPortAccessResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 33);
+  messageDesc(file_cluster_infra_v1_sandbox, 56);
 
 /**
  * @generated from message cluster.infra.v1.AcquireSandboxControlRequest
@@ -1117,7 +1685,7 @@ export type AcquireSandboxControlRequest = Message<"cluster.infra.v1.AcquireSand
  * Use `create(AcquireSandboxControlRequestSchema)` to create a new message.
  */
 export const AcquireSandboxControlRequestSchema: GenMessage<AcquireSandboxControlRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 34);
+  messageDesc(file_cluster_infra_v1_sandbox, 57);
 
 /**
  * @generated from message cluster.infra.v1.AcquireSandboxControlResponse
@@ -1154,7 +1722,7 @@ export type AcquireSandboxControlResponse = Message<"cluster.infra.v1.AcquireSan
  * Use `create(AcquireSandboxControlResponseSchema)` to create a new message.
  */
 export const AcquireSandboxControlResponseSchema: GenMessage<AcquireSandboxControlResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 35);
+  messageDesc(file_cluster_infra_v1_sandbox, 58);
 
 /**
  * @generated from message cluster.infra.v1.RenewSandboxControlRequest
@@ -1186,7 +1754,7 @@ export type RenewSandboxControlRequest = Message<"cluster.infra.v1.RenewSandboxC
  * Use `create(RenewSandboxControlRequestSchema)` to create a new message.
  */
 export const RenewSandboxControlRequestSchema: GenMessage<RenewSandboxControlRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 36);
+  messageDesc(file_cluster_infra_v1_sandbox, 59);
 
 /**
  * @generated from message cluster.infra.v1.RenewSandboxControlResponse
@@ -1203,7 +1771,7 @@ export type RenewSandboxControlResponse = Message<"cluster.infra.v1.RenewSandbox
  * Use `create(RenewSandboxControlResponseSchema)` to create a new message.
  */
 export const RenewSandboxControlResponseSchema: GenMessage<RenewSandboxControlResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 37);
+  messageDesc(file_cluster_infra_v1_sandbox, 60);
 
 /**
  * @generated from message cluster.infra.v1.ReleaseSandboxControlRequest
@@ -1230,7 +1798,7 @@ export type ReleaseSandboxControlRequest = Message<"cluster.infra.v1.ReleaseSand
  * Use `create(ReleaseSandboxControlRequestSchema)` to create a new message.
  */
 export const ReleaseSandboxControlRequestSchema: GenMessage<ReleaseSandboxControlRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 38);
+  messageDesc(file_cluster_infra_v1_sandbox, 61);
 
 /**
  * @generated from message cluster.infra.v1.ReleaseSandboxControlResponse
@@ -1243,7 +1811,7 @@ export type ReleaseSandboxControlResponse = Message<"cluster.infra.v1.ReleaseSan
  * Use `create(ReleaseSandboxControlResponseSchema)` to create a new message.
  */
 export const ReleaseSandboxControlResponseSchema: GenMessage<ReleaseSandboxControlResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 39);
+  messageDesc(file_cluster_infra_v1_sandbox, 62);
 
 /**
  * Encoded in grpc-status-details-bin. Code matches the HTTP error identifier.
@@ -1262,7 +1830,7 @@ export type SandboxErrorDetail = Message<"cluster.infra.v1.SandboxErrorDetail"> 
  * Use `create(SandboxErrorDetailSchema)` to create a new message.
  */
 export const SandboxErrorDetailSchema: GenMessage<SandboxErrorDetail> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 40);
+  messageDesc(file_cluster_infra_v1_sandbox, 63);
 
 /**
  * Atomically replace or create a file under an existing workspace directory.
@@ -1292,7 +1860,7 @@ export type UploadSandboxFileRequest = Message<"cluster.infra.v1.UploadSandboxFi
  * Use `create(UploadSandboxFileRequestSchema)` to create a new message.
  */
 export const UploadSandboxFileRequestSchema: GenMessage<UploadSandboxFileRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 41);
+  messageDesc(file_cluster_infra_v1_sandbox, 64);
 
 /**
  * @generated from message cluster.infra.v1.UploadSandboxFileResponse
@@ -1305,7 +1873,7 @@ export type UploadSandboxFileResponse = Message<"cluster.infra.v1.UploadSandboxF
  * Use `create(UploadSandboxFileResponseSchema)` to create a new message.
  */
 export const UploadSandboxFileResponseSchema: GenMessage<UploadSandboxFileResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 42);
+  messageDesc(file_cluster_infra_v1_sandbox, 65);
 
 /**
  * Workspace-relative regular file. Transfers are bounded to 1 MiB.
@@ -1329,7 +1897,7 @@ export type DownloadSandboxFileRequest = Message<"cluster.infra.v1.DownloadSandb
  * Use `create(DownloadSandboxFileRequestSchema)` to create a new message.
  */
 export const DownloadSandboxFileRequestSchema: GenMessage<DownloadSandboxFileRequest> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 43);
+  messageDesc(file_cluster_infra_v1_sandbox, 66);
 
 /**
  * @generated from message cluster.infra.v1.DownloadSandboxFileResponse
@@ -1346,7 +1914,213 @@ export type DownloadSandboxFileResponse = Message<"cluster.infra.v1.DownloadSand
  * Use `create(DownloadSandboxFileResponseSchema)` to create a new message.
  */
 export const DownloadSandboxFileResponseSchema: GenMessage<DownloadSandboxFileResponse> = /*@__PURE__*/
-  messageDesc(file_cluster_infra_v1_sandbox, 44);
+  messageDesc(file_cluster_infra_v1_sandbox, 67);
+
+/**
+ * @generated from message cluster.infra.v1.SandboxPtySize
+ */
+export type SandboxPtySize = Message<"cluster.infra.v1.SandboxPtySize"> & {
+  /**
+   * @generated from field: uint32 rows = 1;
+   */
+  rows: number;
+
+  /**
+   * @generated from field: uint32 cols = 2;
+   */
+  cols: number;
+};
+
+/**
+ * Describes the message cluster.infra.v1.SandboxPtySize.
+ * Use `create(SandboxPtySizeSchema)` to create a new message.
+ */
+export const SandboxPtySizeSchema: GenMessage<SandboxPtySize> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 68);
+
+/**
+ * @generated from message cluster.infra.v1.SandboxPtyStart
+ */
+export type SandboxPtyStart = Message<"cluster.infra.v1.SandboxPtyStart"> & {
+  /**
+   * @generated from field: string program = 1;
+   */
+  program: string;
+
+  /**
+   * @generated from field: repeated string args = 2;
+   */
+  args: string[];
+
+  /**
+   * @generated from field: string cwd = 3;
+   */
+  cwd: string;
+
+  /**
+   * @generated from field: cluster.infra.v1.SandboxPtySize size = 4;
+   */
+  size?: SandboxPtySize | undefined;
+};
+
+/**
+ * Describes the message cluster.infra.v1.SandboxPtyStart.
+ * Use `create(SandboxPtyStartSchema)` to create a new message.
+ */
+export const SandboxPtyStartSchema: GenMessage<SandboxPtyStart> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 69);
+
+/**
+ * @generated from message cluster.infra.v1.ConnectSandboxPtyRequest
+ */
+export type ConnectSandboxPtyRequest = Message<"cluster.infra.v1.ConnectSandboxPtyRequest"> & {
+  /**
+   * Required on the first frame, absent on input and resize.
+   *
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from oneof cluster.infra.v1.ConnectSandboxPtyRequest.frame
+   */
+  frame: {
+    /**
+     * @generated from field: cluster.infra.v1.SandboxPtyStart start = 2;
+     */
+    value: SandboxPtyStart;
+    case: "start";
+  } | {
+    /**
+     * @generated from field: string attach_id = 3;
+     */
+    value: string;
+    case: "attachId";
+  } | {
+    /**
+     * @generated from field: bytes input = 4;
+     */
+    value: Uint8Array;
+    case: "input";
+  } | {
+    /**
+     * @generated from field: cluster.infra.v1.SandboxPtySize resize = 5;
+     */
+    value: SandboxPtySize;
+    case: "resize";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message cluster.infra.v1.ConnectSandboxPtyRequest.
+ * Use `create(ConnectSandboxPtyRequestSchema)` to create a new message.
+ */
+export const ConnectSandboxPtyRequestSchema: GenMessage<ConnectSandboxPtyRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 70);
+
+/**
+ * @generated from message cluster.infra.v1.ConnectSandboxPtyResponse
+ */
+export type ConnectSandboxPtyResponse = Message<"cluster.infra.v1.ConnectSandboxPtyResponse"> & {
+  /**
+   * @generated from oneof cluster.infra.v1.ConnectSandboxPtyResponse.frame
+   */
+  frame: {
+    /**
+     * @generated from field: string session_id = 1;
+     */
+    value: string;
+    case: "sessionId";
+  } | {
+    /**
+     * @generated from field: bytes output = 2;
+     */
+    value: Uint8Array;
+    case: "output";
+  } | {
+    /**
+     * @generated from field: int32 exit_code = 3;
+     */
+    value: number;
+    case: "exitCode";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message cluster.infra.v1.ConnectSandboxPtyResponse.
+ * Use `create(ConnectSandboxPtyResponseSchema)` to create a new message.
+ */
+export const ConnectSandboxPtyResponseSchema: GenMessage<ConnectSandboxPtyResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 71);
+
+/**
+ * @generated from message cluster.infra.v1.ListSandboxPtysRequest
+ */
+export type ListSandboxPtysRequest = Message<"cluster.infra.v1.ListSandboxPtysRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.ListSandboxPtysRequest.
+ * Use `create(ListSandboxPtysRequestSchema)` to create a new message.
+ */
+export const ListSandboxPtysRequestSchema: GenMessage<ListSandboxPtysRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 72);
+
+/**
+ * @generated from message cluster.infra.v1.ListSandboxPtysResponse
+ */
+export type ListSandboxPtysResponse = Message<"cluster.infra.v1.ListSandboxPtysResponse"> & {
+  /**
+   * @generated from field: repeated string session_ids = 1;
+   */
+  sessionIds: string[];
+};
+
+/**
+ * Describes the message cluster.infra.v1.ListSandboxPtysResponse.
+ * Use `create(ListSandboxPtysResponseSchema)` to create a new message.
+ */
+export const ListSandboxPtysResponseSchema: GenMessage<ListSandboxPtysResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 73);
+
+/**
+ * @generated from message cluster.infra.v1.TerminateSandboxPtyRequest
+ */
+export type TerminateSandboxPtyRequest = Message<"cluster.infra.v1.TerminateSandboxPtyRequest"> & {
+  /**
+   * @generated from field: string sandbox_id = 1;
+   */
+  sandboxId: string;
+
+  /**
+   * @generated from field: string session_id = 2;
+   */
+  sessionId: string;
+};
+
+/**
+ * Describes the message cluster.infra.v1.TerminateSandboxPtyRequest.
+ * Use `create(TerminateSandboxPtyRequestSchema)` to create a new message.
+ */
+export const TerminateSandboxPtyRequestSchema: GenMessage<TerminateSandboxPtyRequest> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 74);
+
+/**
+ * @generated from message cluster.infra.v1.TerminateSandboxPtyResponse
+ */
+export type TerminateSandboxPtyResponse = Message<"cluster.infra.v1.TerminateSandboxPtyResponse"> & {
+};
+
+/**
+ * Describes the message cluster.infra.v1.TerminateSandboxPtyResponse.
+ * Use `create(TerminateSandboxPtyResponseSchema)` to create a new message.
+ */
+export const TerminateSandboxPtyResponseSchema: GenMessage<TerminateSandboxPtyResponse> = /*@__PURE__*/
+  messageDesc(file_cluster_infra_v1_sandbox, 75);
 
 /**
  * @generated from enum cluster.infra.v1.SandboxStatus
@@ -1388,6 +2162,52 @@ export enum SandboxStatus {
  */
 export const SandboxStatusSchema: GenEnum<SandboxStatus> = /*@__PURE__*/
   enumDesc(file_cluster_infra_v1_sandbox, 0);
+
+/**
+ * @generated from enum cluster.infra.v1.EnvironmentBuildState
+ */
+export enum EnvironmentBuildState {
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_QUEUED = 1;
+   */
+  QUEUED = 1,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_BUILDING = 2;
+   */
+  BUILDING = 2,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_CANCELLING = 3;
+   */
+  CANCELLING = 3,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_CANCELLED = 4;
+   */
+  CANCELLED = 4,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_FAILED = 5;
+   */
+  FAILED = 5,
+
+  /**
+   * @generated from enum value: ENVIRONMENT_BUILD_STATE_READY = 6;
+   */
+  READY = 6,
+}
+
+/**
+ * Describes the enum cluster.infra.v1.EnvironmentBuildState.
+ */
+export const EnvironmentBuildStateSchema: GenEnum<EnvironmentBuildState> = /*@__PURE__*/
+  enumDesc(file_cluster_infra_v1_sandbox, 1);
 
 /**
  * Public Sandbox product API. Authorization uses bearer metadata, never identity
@@ -1457,12 +2277,147 @@ export const SandboxService: GenService<{
     output: typeof RetainSandboxResponseSchema;
   },
   /**
+   * Resume the caller's guest under normal billing admission, or refresh its
+   * idle timer when already running. Success means guest admission completed.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.WakeSandbox
+   */
+  wakeSandbox: {
+    methodKind: "unary";
+    input: typeof WakeSandboxRequestSchema;
+    output: typeof WakeSandboxResponseSchema;
+  },
+  /**
+   * Human bearer only. Enroll the current user's CCP credentials and observe
+   * guest acknowledgement. No credential material crosses this RPC.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.EnsureSandboxCcp
+   */
+  ensureSandboxCcp: {
+    methodKind: "unary";
+    input: typeof EnsureSandboxCcpRequestSchema;
+    output: typeof EnsureSandboxCcpResponseSchema;
+  },
+  /**
+   * The creator grants a purpose to the configured automation service.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.CreateAutomationGrant
+   */
+  createAutomationGrant: {
+    methodKind: "unary";
+    input: typeof CreateAutomationGrantRequestSchema;
+    output: typeof CreateAutomationGrantResponseSchema;
+  },
+  /**
+   * Only the bound service may resolve the grant. Checks current membership.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.AccessAutomationGrant
+   */
+  accessAutomationGrant: {
+    methodKind: "unary";
+    input: typeof AccessAutomationGrantRequestSchema;
+    output: typeof AccessAutomationGrantResponseSchema;
+  },
+  /**
+   * @generated from rpc cluster.infra.v1.SandboxService.RevokeAutomationGrant
+   */
+  revokeAutomationGrant: {
+    methodKind: "unary";
+    input: typeof RevokeAutomationGrantRequestSchema;
+    output: typeof RevokeAutomationGrantResponseSchema;
+  },
+  /**
+   * Creator cleanup when no grant receipt is available.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.RevokeAutomationScope
+   */
+  revokeAutomationScope: {
+    methodKind: "unary";
+    input: typeof RevokeAutomationScopeRequestSchema;
+    output: typeof RevokeAutomationScopeResponseSchema;
+  },
+  /**
+   * Trusted service cleanup fences late creation of the same peer scope.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.ReleasePeerScope
+   */
+  releasePeerScope: {
+    methodKind: "unary";
+    input: typeof ReleasePeerScopeRequestSchema;
+    output: typeof ReleasePeerScopeResponseSchema;
+  },
+  /**
+   * Resolve the current system release before recording an environment recipe.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.ResolveSandboxBaseBuild
+   */
+  resolveSandboxBaseBuild: {
+    methodKind: "unary";
+    input: typeof ResolveSandboxBaseBuildRequestSchema;
+    output: typeof ResolveSandboxBaseBuildResponseSchema;
+  },
+  /**
+   * Apply an organization-owned recipe and admit its build.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.ApplyEnvironmentTemplate
+   */
+  applyEnvironmentTemplate: {
+    methodKind: "unary";
+    input: typeof ApplyEnvironmentTemplateRequestSchema;
+    output: typeof ApplyEnvironmentTemplateResponseSchema;
+  },
+  /**
+   * @generated from rpc cluster.infra.v1.SandboxService.GetEnvironmentTemplateBuild
+   */
+  getEnvironmentTemplateBuild: {
+    methodKind: "unary";
+    input: typeof GetEnvironmentTemplateBuildRequestSchema;
+    output: typeof GetEnvironmentTemplateBuildResponseSchema;
+  },
+  /**
+   * Idempotently archive a definition and request cancellation of unfinished builds.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.RetireEnvironmentTemplate
+   */
+  retireEnvironmentTemplate: {
+    methodKind: "unary";
+    input: typeof RetireEnvironmentTemplateRequestSchema;
+    output: typeof RetireEnvironmentTemplateResponseSchema;
+  },
+  /**
    * @generated from rpc cluster.infra.v1.SandboxService.ExecuteSandbox
    */
   executeSandbox: {
     methodKind: "unary";
     input: typeof ExecuteSandboxRequestSchema;
     output: typeof ExecuteSandboxResponseSchema;
+  },
+  /**
+   * The first frame selects a Sandbox and starts or attaches a terminal.
+   * Disconnect detaches. Never replay a start or input after a lost response.
+   *
+   * @generated from rpc cluster.infra.v1.SandboxService.ConnectSandboxPty
+   */
+  connectSandboxPty: {
+    methodKind: "bidi_streaming";
+    input: typeof ConnectSandboxPtyRequestSchema;
+    output: typeof ConnectSandboxPtyResponseSchema;
+  },
+  /**
+   * @generated from rpc cluster.infra.v1.SandboxService.ListSandboxPtys
+   */
+  listSandboxPtys: {
+    methodKind: "unary";
+    input: typeof ListSandboxPtysRequestSchema;
+    output: typeof ListSandboxPtysResponseSchema;
+  },
+  /**
+   * @generated from rpc cluster.infra.v1.SandboxService.TerminateSandboxPty
+   */
+  terminateSandboxPty: {
+    methodKind: "unary";
+    input: typeof TerminateSandboxPtyRequestSchema;
+    output: typeof TerminateSandboxPtyResponseSchema;
   },
   /**
    * @generated from rpc cluster.infra.v1.SandboxService.ListSandboxFiles

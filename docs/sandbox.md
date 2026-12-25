@@ -2,47 +2,26 @@
 
 ## Lifecycle API
 
-- `client.create({ template, ttlSeconds, idempotencyKey? }, requestOptions)` returns an accepted
-  handle. `creationPending` identifies a pending create receipt. `initial` retains
-  the original observation; `launch` retains ready-create launch metadata.
+- `client.create({ template, ttlSeconds, idempotencyKey? }, requestOptions)` returns an accepted handle. `creationPending` identifies a pending create receipt. `initial` retains the original observation; `launch` retains ready-create launch metadata.
 - `client.getByKey(idempotencyKey)` looks up a keyed allocation without creating a sandbox.
 - `client.connect(id)` fetches and reauthorizes an existing Sandbox.
 - `client.list()` returns handles in the selected organization. A credential bound to one organization needs no selector. With multiple memberships, pass `organizationId` to the constructor for create and list.
-- `sandbox.get()` returns a fresh observation with camelCase fields, a string
-  lifecycle status, exact bigint `generation`, and nullable `expiresAt`.
-- `sandbox.waitUntilRunning({ timeoutMs, signal })` waits for lifecycle state,
-  not application readiness. Terminal states and authorization errors stop it.
-- `sandbox.delete()` returns the observed teardown state. `destroying` does not
-  mean cleanup has completed.
-- `client.close()` releases the gRPC channel and cancels local calls. It does not
-  delete Sandboxes. Close clients when their application scope ends, including
-  when creation fails.
+- `sandbox.get()` returns a fresh observation with camelCase fields, a string lifecycle status, exact bigint `generation`, and nullable `expiresAt`.
+- `sandbox.waitUntilRunning({ timeoutMs, signal })` waits for lifecycle state, not application readiness. Terminal states and authorization errors stop it.
+- `sandbox.delete()` returns the observed teardown state. `destroying` does not mean cleanup has completed.
+- `client.close()` releases the gRPC channel and cancels local calls. It does not delete Sandboxes. Close clients when their application scope ends, including when creation fails.
 
-Select `{ system: 'development' }` or
-`{ name: 'tools/python', expectedBuildId: 'stb_...' }` explicitly. TTL is
-60–86400 seconds; zero explicitly requests persistence for eligible system
-Sandboxes. Named templates reject zero TTL. No SDK default silently requests
-persistence.
+Select `{ system: 'development' }` or `{ name: 'tools/python', expectedBuildId: 'stb_...' }` explicitly. TTL is 60–86400 seconds; zero explicitly requests persistence for eligible system Sandboxes. Named templates reject zero TTL. No SDK default silently requests persistence.
 
 The public client reads `CLUSTERBASE_ACCESS_TOKEN` at construction when `token` is omitted. An explicit token or token provider takes precedence. A missing credential fails the first request with `invalid_credentials` before dispatch.
 
-Every operation accepts `{ timeoutMs, signal }`. Defaults match the service:
-10 seconds for observations, 360 seconds for create, and 120 seconds for delete
-or waiting. Budgets include token resolution. Token providers receive an
-AbortSignal and are called once per request. Authentication remains server-owned.
-The SDK connects to Clusterbase’s production Sandbox API over TLS.
-Native TLS certificate and hostname verification stay enabled. Standard Node/gRPC
-CA configuration applies; there is no insecure TLS option.
+Every operation accepts `{ timeoutMs, signal }`. Defaults match the service: 10 seconds for observations, 360 seconds for create, and 120 seconds for delete or waiting. Budgets include token resolution. Token providers receive an AbortSignal and are called once per request. Authentication remains server-owned. The SDK connects to Clusterbase’s production Sandbox API over TLS. Native TLS certificate and hostname verification stay enabled. Standard Node/gRPC CA configuration applies; there is no insecure TLS option.
 
-Use `await client.list()` to collect the organization's non-deleted sandboxes.
-Use `await client.listPage({ pageSize: 50, pageToken })` to read a single page.
-Start with an empty token and pass each returned `nextPageToken` to the next
-request until it is empty.
+Use `await client.list()` to collect the organization's non-deleted sandboxes. Use `await client.listPage({ pageSize: 50, pageToken })` to read a single page. Start with an empty token and pass each returned `nextPageToken` to the next request until it is empty.
 
 ## Recover a create after a timeout
 
-Save a unique key with the job before sending the request. Reuse it with the
-same template and TTL after a timeout or restart.
+Save a unique key with the job before sending the request. Reuse it with the same template and TTL after a timeout or restart.
 
 ```ts
 const desktop = await client.create({
@@ -53,44 +32,51 @@ const desktop = await client.create({
 await desktop.waitUntilRunning();
 ```
 
-Use `client.getByKey(job.id)` to inspect the sandbox without creating one.
-A lookup can return `not_found` while the original request is still in flight.
-Keys accept 1–128 ASCII letters, digits, dots, underscores and hyphens.
-Use the same organization and creating principal. Replays return current
-state and preserve the original expiry. Changed inputs conflict. After
-deletion the key stays spent, even after sandbox history expires.
+Use `client.getByKey(job.id)` to inspect the sandbox without creating one. A lookup can return `not_found` while the original request is still in flight. Keys accept 1–128 ASCII letters, digits, dots, underscores and hyphens. Use the same organization and creating principal. Replays return current state and preserve the original expiry. Changed inputs conflict. After deletion the key stays spent, even after sandbox history expires.
 
 ## Commands and files
 
-`commands.run(program, args?, options?)` runs an executable with literal arguments.
-Use a shell explicitly for redirection or pipelines. The result includes stdout,
-stderr, exitCode, timedOut, error, and duration. The current guest merges stderr
-into stdout. A nonzero exit is a result.
-Request cancellation or expiry after dispatch can leave the command running.
-Execution is never replayed. Set `timeoutSeconds` for the guest command and
-`timeoutMs` for the whole request (default 10 seconds).
+`commands.run(program, args?, options?)` runs an executable with literal arguments. Use a shell explicitly for redirection or pipelines. The result includes stdout, stderr, exitCode, timedOut, error, and duration. The current guest merges stderr into stdout. A nonzero exit is a result. Request cancellation or expiry after dispatch can leave the command running. Execution is never replayed. Set `timeoutSeconds` for the guest command and `timeoutMs` for the whole request (default 10 seconds).
 
-`files.list(path)` returns entries with names, paths, kinds and bigint byte sizes.
-`files.read(path)` returns a UTF-8 workspace preview with content and total byte
-size. Both operations report truncation. Check it before treating a result as
-complete. Reading or listing workspace files can wake a paused guest through
-the normal billing check or refresh a running guest’s idle timer. A lost
-response leaves those effects uncertain.
+`files.list(path)` returns entries with names, paths, kinds and bigint byte sizes. `files.read(path)` returns a UTF-8 workspace preview with content and total byte size. Both operations report truncation. Check it before treating a result as complete. Reading or listing workspace files can wake a paused guest through the normal billing check or refresh a running guest’s idle timer. A lost response leaves those effects uncertain.
 
 `files.writeText(path, text)` and `files.readText(path)` transfer complete workspace-relative UTF-8 files using the same 1 MiB limit and parent-directory rules as binary transfers. Reading preserves a leading BOM and replaces invalid UTF-8 with the replacement character.
 
-For binary data, pass a workspace-relative path and a Uint8Array. Each transfer
-supports 0 through 1,048,576 bytes. The parent directory must already exist.
-Upload atomically replaces the destination. Download returns the complete file.
-Use regular files. Directory paths must stay inside the workspace. Downloads
-reject symbolic links and files with multiple hard links.
-Both calls use normal Sandbox guest admission and accept request cancellation.
+For binary data, pass a workspace-relative path and a Uint8Array. Each transfer supports 0 through 1,048,576 bytes. The parent directory must already exist. Upload atomically replaces the destination. Download returns the complete file. Use regular files. Directory paths must stay inside the workspace. Downloads reject symbolic links and files with multiple hard links. Both calls use normal Sandbox guest admission and accept request cancellation.
 
 ```ts
 await sandbox.files.upload("input.bin", Uint8Array.of(0, 255, 128));
 const connected = await client.connect(sandbox.id);
 const bytes = await connected.files.download("input.bin");
 ```
+
+## Interactive terminals
+
+Use a terminal for full-screen tools and interactive shells. Pass arguments in the `args` array. Save `terminal.id` for reattachment. Working directory defaults to `/workspace`. Rows and columns must each be between 1 and 65535.
+
+```ts
+const size = { rows: 24, cols: 80 };
+const terminal = await sandbox.terminals.start("/bin/sh", size);
+try {
+  await terminal.resize({ rows: 40, cols: 120 });
+  await terminal.write(Buffer.from("pwd\nexit\n"));
+  for await (const event of terminal) {
+    if (event.type === "output") process.stdout.write(event.data);
+    else console.error("Guest exit", event.exitCode);
+  }
+} finally {
+  terminal.detach();
+}
+```
+
+Read the event stream once. Await each write to respect backpressure and keep encoded requests within 64 KiB. Input and output are binary. The exit event carries the process status. A disconnect before exit leaves the outcome unknown. Never replay a launch or input automatically.
+
+- `await sandbox.terminals.list()` returns live session IDs.
+- `await sandbox.terminals.attach(id)` claims a detached session. One controller is allowed. Resize by one column and restore the original width to request a full-screen redraw.
+- `terminal.detach()` or breaking the event loop releases the controller. The program continues without scrollback replay.
+- `await sandbox.terminals.terminate(id)` stops the guest process.
+
+Terminal operations can wake a guest and resume billing. Start and attach accept `timeoutMs` and `signal` for the whole connection, capped at one hour or the remaining Sandbox lifetime. The session can outlive that connection for up to 24 hours while the guest exists.
 
 ## Desktop access
 
@@ -100,8 +86,7 @@ Use a sandbox created from the `desktop` system template. A view grant lets a VN
 const view = await sandbox.desktop.view();
 const lease = await sandbox.desktop.acquireControl({ ttlSeconds: 90 });
 try {
-  // Pass lease.endpoint and lease.token to your VNC client.
-  // For longer sessions, renew before expiry.
+  // Connect with lease.endpoint and lease.token, then renew before expiry.
   const renewedUntil = await lease.renew();
 } finally {
   await lease.release();
@@ -114,11 +99,7 @@ Both methods default to 60 seconds. View grants accept 1–3600 seconds and cont
 
 ## Failures and cleanup
 
-`SandboxError` exposes a stable `code`, optional numeric `grpcCode`, `outcome`,
-and `sandboxId` when known. Waiting attaches `lastObservation`. Typed service
-reasons such as `payment_required` are preserved; raw gRPC diagnostic text and
-credentials are omitted. Missing or invalid typed details use a stable
-`grpc_<status>` code.
+`SandboxError` exposes a stable `code`, optional numeric `grpcCode`, `outcome`, and `sandboxId` when known. Waiting attaches `lastObservation`. Typed service reasons such as `payment_required` are preserved; raw gRPC diagnostic text and credentials are omitted. Missing or invalid typed details use a stable `grpc_<status>` code.
 
 | Outcome     | Meaning                                                   |
 | ----------- | --------------------------------------------------------- |
@@ -127,8 +108,4 @@ credentials are omitted. Missing or invalid typed details use a stable
 | `unknown`   | Mutation effects are uncertain; do not blindly replay it. |
 | `read_only` | The failed operation was an observation.                  |
 
-The client disables gRPC retries and never falls back to HTTP. Lost replies,
-deadlines, and cancellation do not prove server rollback. An unkeyed create with a lost reply
-may leave an unknown ID; the SDK cannot promise cleanup of that resource. GET
-cannot reconstruct create-only launch metadata after a pending response. Use
-known IDs to inspect and clean up resources explicitly.
+The client disables gRPC retries and never falls back to HTTP. Lost replies, deadlines, and cancellation do not prove server rollback. An unkeyed create with a lost reply may leave an unknown ID; the SDK cannot promise cleanup of that resource. GET cannot reconstruct create-only launch metadata after a pending response. Use known IDs to inspect and clean up resources explicitly.
