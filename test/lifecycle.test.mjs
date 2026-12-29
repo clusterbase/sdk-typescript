@@ -4,7 +4,7 @@ import { createServer } from "node:http2";
 import grpc from "@grpc/grpc-js";
 import { testClient } from "./client.mjs";
 import { SandboxStatus } from "../dist/generated/sandbox_pb.js";
-import { record, rejection, server } from "./grpc-fixture.mjs";
+import { connected, record, rejection, server } from "./grpc-fixture.mjs";
 
 function client(t, endpoint, token = () => "caller-token") {
   const sdk = testClient({
@@ -450,4 +450,90 @@ test("an older server cannot turn a keyed create into an unkeyed allocation", as
     fixture.requests.map((r) => r.method),
     ["createSandboxOnce"],
   );
+});
+
+test("pause and resume target the same guest without replacing the initial record", async (t) => {
+  let vmStatus = "running";
+  const { sandbox, requests } = await connected(t, {
+    getSandbox: (_, done) =>
+      done(null, { sandbox: { ...running(), vmStatus } }),
+    pauseSandbox: (_, done) => {
+      vmStatus = "paused";
+      done(null, {});
+    },
+    wakeSandbox: (_, done) => {
+      vmStatus = "running";
+      done(null, {});
+    },
+  });
+  await sandbox.pause();
+  const paused = await sandbox.get();
+  assert.equal(paused.status, "running");
+  assert.equal(paused.vmStatus, "paused");
+  assert.equal(sandbox.initial.vmStatus, "running");
+  await sandbox.resume();
+  assert.equal((await sandbox.get()).vmStatus, "running");
+  assert.deepEqual(
+    requests.map((r) => r.method),
+    ["getSandbox", "pauseSandbox", "getSandbox", "wakeSandbox", "getSandbox"],
+  );
+  for (const { body } of requests) assert.equal(body.sandboxId, sandbox.id);
+});
+
+for (const [action, method, code, reason, outcome] of [
+  [
+    "pause",
+    "pauseSandbox",
+    grpc.status.UNAVAILABLE,
+    "sandbox_pause_pending",
+    "unknown",
+  ],
+  [
+    "resume",
+    "wakeSandbox",
+    grpc.status.FAILED_PRECONDITION,
+    "payment_required",
+    "rejected",
+  ],
+]) {
+  test(`${action} preserves ${reason} without replay`, async (t) => {
+    const { sandbox, requests } = await connected(t, {
+      [method]: (_, done) => done(rejection(code, reason)),
+    });
+    await assert.rejects(sandbox[action](), {
+      code: reason,
+      outcome,
+      sandboxId: sandbox.id,
+    });
+    assert.deepEqual(
+      requests.map((r) => r.method),
+      ["getSandbox", method],
+    );
+  });
+}
+
+test("snapshot and restore get the full guest budget and respect shorter deadlines", async (t) => {
+  const ok = (_, done) => done(null, {});
+  const { sandbox, requests } = await connected(t, {
+    pauseSandbox: ok,
+    wakeSandbox: ok,
+    deleteSandbox: (_, done) =>
+      done(null, { sandbox: record({ status: SandboxStatus.DELETED }) }),
+  });
+  for (const [action, timeoutMs, options] of [
+    ["pause", 840_000],
+    ["resume", 840_000],
+    ["pause", 5_000, { timeoutMs: 5_000 }],
+    ["resume", 5_000, { timeoutMs: 5_000 }],
+    ["delete", 120_000],
+  ]) {
+    const start = Date.now();
+    await sandbox[action](options);
+    const deadline = requests.at(-1).deadline;
+    assert.ok(
+      deadline >= start + timeoutMs - 1000 &&
+        deadline <= Date.now() + timeoutMs + 1000,
+      action,
+    );
+  }
 });

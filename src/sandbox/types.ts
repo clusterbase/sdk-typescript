@@ -10,6 +10,8 @@ export interface SandboxRecord {
   organizationId: string;
   templateBuildId: string;
   status: SandboxStatus;
+  /** Guest state on inventory reads. A paused Sandbox retains status "running". */
+  vmStatus?: string;
   generation: bigint;
   expiresAt: string | null;
   createdAt: string;

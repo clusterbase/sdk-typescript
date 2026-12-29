@@ -15,9 +15,23 @@ Select `{ system: 'development' }` or `{ name: 'tools/python', expectedBuildId: 
 
 The public client reads `CLUSTERBASE_ACCESS_TOKEN` at construction when `token` is omitted. An explicit token or token provider takes precedence. A missing credential fails the first request with `invalid_credentials` before dispatch.
 
-Every operation accepts `{ timeoutMs, signal }`. Defaults match the service: 10 seconds for observations, 360 seconds for create, and 120 seconds for delete or waiting. Budgets include token resolution. Token providers receive an AbortSignal and are called once per request. Authentication remains server-owned. The SDK connects to Clusterbase’s production Sandbox API over TLS. Native TLS certificate and hostname verification stay enabled. Standard Node/gRPC CA configuration applies; there is no insecure TLS option.
+Every operation accepts `{ timeoutMs, signal }`. Defaults match the service: 10 seconds for observations, 360 seconds for create, 120 seconds for delete or waiting, and 14 minutes for pause or resume. Budgets include token resolution. Token providers receive an AbortSignal and are called once per request. Authentication remains server-owned. The SDK connects to Clusterbase’s production Sandbox API over TLS. Native TLS certificate and hostname verification stay enabled. Standard Node/gRPC CA configuration applies; there is no insecure TLS option.
 
 Use `await client.list()` to collect the organization's non-deleted sandboxes. Use `await client.listPage({ pageSize: 50, pageToken })` to read a single page. Start with an empty token and pass each returned `nextPageToken` to the next request until it is empty.
+
+## Pause and resume
+
+```ts
+await sandbox.pause();
+const state = await sandbox.get();
+if (state.vmStatus === "paused") await sandbox.resume();
+```
+
+Pause preserves files and processes. It stops runtime billing once confirmed. Storage charges continue and the original expiry still applies. Repeating a pause is safe. Resume checks billing and capacity before starting the guest. Calling it on a running guest refreshes its idle timer.
+
+A paused Sandbox keeps its lifecycle `status` of `"running"`. Check `vmStatus` on a fresh inventory read for the guest state. It can be absent when the guest state is unknown. Reading inventory does not wake the guest.
+
+A lost reply or `sandbox_pause_pending` leaves the outcome uncertain. Check inventory before retrying with backoff.
 
 ## Recover a create after a timeout
 

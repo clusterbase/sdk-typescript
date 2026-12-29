@@ -74,14 +74,36 @@ export class Sandbox {
     return observation(result.sandbox, this.initial.organizationId, this.id);
   }
 
+  /** Suspend the guest, keeping its files, processes and original expiry. */
+  async pause(options: RequestOptions = {}): Promise<void> {
+    await this.#transport.request(
+      SandboxService.method.pauseSandbox,
+      ...this.#lifecycleMutation(options, 14 * 60_000),
+    );
+  }
+
+  /** Resume through billing admission or refresh a running guest's idle timer. */
+  async resume(options: RequestOptions = {}): Promise<void> {
+    await this.#transport.request(
+      SandboxService.method.wakeSandbox,
+      ...this.#lifecycleMutation(options, 14 * 60_000),
+    );
+  }
+
+  #lifecycleMutation(options: RequestOptions, defaultTimeoutMs: number) {
+    return [
+      { sandboxId: this.id },
+      { ...options, timeoutMs: options.timeoutMs ?? defaultTimeoutMs },
+      true,
+      this.id,
+    ] as const;
+  }
+
   /** Returns observed teardown state; destroying is not completed deletion. */
   async delete(options: RequestOptions = {}): Promise<SandboxRecord> {
     const result = await this.#transport.request(
       SandboxService.method.deleteSandbox,
-      { sandboxId: this.id },
-      { timeoutMs: 120_000, ...options },
-      true,
-      this.id,
+      ...this.#lifecycleMutation(options, 120_000),
     );
     return observation(
       result.sandbox,

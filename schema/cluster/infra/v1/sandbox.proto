@@ -14,6 +14,8 @@ service SandboxService {
   rpc ListSandboxes(ListSandboxesRequest) returns (ListSandboxesResponse);
   rpc DeleteSandbox(DeleteSandboxRequest) returns (DeleteSandboxResponse);
   rpc RetainSandbox(RetainSandboxRequest) returns (RetainSandboxResponse);
+  // Success confirms a paused guest and local usage closure, including repeat calls.
+  rpc PauseSandbox(PauseSandboxRequest) returns (PauseSandboxResponse);
   // Resume the caller's guest under normal billing admission, or refresh its
   // idle timer when already running. Success means guest admission completed.
   rpc WakeSandbox(WakeSandboxRequest) returns (WakeSandboxResponse);
@@ -74,6 +76,8 @@ message Sandbox {
   optional string environment_revision_id = 10;
   SandboxWorkspaceSync workspace_sync = 11;
   optional int64 root_disk_bytes = 12;
+  // Observed on inventory reads. A paused guest retains Sandbox status RUNNING.
+  optional string vm_status = 13;
 }
 // Aggregate progress from the guest. Ready requires a running Sandbox.
 message SandboxWorkspaceSync {
@@ -220,6 +224,10 @@ message RetainSandboxRequest {
 message RetainSandboxResponse {
   Sandbox sandbox = 1;
 }
+message PauseSandboxRequest {
+  string sandbox_id = 1;
+}
+message PauseSandboxResponse {}
 message WakeSandboxRequest {
   string sandbox_id = 1;
 }

@@ -92,6 +92,15 @@ try {
   }
   console.log(`Accepted staging Sandbox ${sandbox.id}`);
   assert.equal((await sandbox.waitUntilRunning()).status, "running");
+  await sandbox.pause();
+  await sandbox.pause();
+  const paused = await sandbox.get();
+  assert.equal(paused.status, "running");
+  assert.equal(paused.vmStatus, "paused");
+  const recovered = await client.getByKey(start.idempotencyKey);
+  assert.equal(recovered.initial.vmStatus, "paused");
+  await recovered.resume();
+  assert.equal((await sandbox.get()).vmStatus, "running");
   const terminal = await sandbox.terminals.start("/bin/sh", {
     rows: 24,
     cols: 80,

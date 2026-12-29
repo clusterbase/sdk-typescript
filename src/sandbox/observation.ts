@@ -48,6 +48,7 @@ export function observation(
     organizationId: value.organizationId,
     templateBuildId: value.templateBuildId,
     status: state,
+    ...(value.vmStatus !== undefined && { vmStatus: value.vmStatus }),
     generation: value.generation,
     expiresAt: value.expiresAt ?? null,
     createdAt: value.createdAt,
