@@ -56,13 +56,46 @@ Use `client.getByKey(job.id)` to inspect the sandbox without creating one. A loo
 
 `files.writeText(path, text)` and `files.readText(path)` transfer complete workspace-relative UTF-8 files using the same 1 MiB limit and parent-directory rules as binary transfers. Reading preserves a leading BOM and replaces invalid UTF-8 with the replacement character.
 
-For binary data, pass a workspace-relative path and a Uint8Array. Each transfer supports 0 through 1,048,576 bytes. The parent directory must already exist. Upload atomically replaces the destination. Download returns the complete file. Use regular files. Directory paths must stay inside the workspace. Downloads reject symbolic links and files with multiple hard links. Both calls use normal Sandbox guest admission and accept request cancellation.
+Use `files.upload` and `files.download` for in-memory data up to 1 MiB. Pass a workspace-relative path and supply a `Uint8Array` for uploads. The parent directory must already exist. Upload atomically replaces the destination. Download returns the complete file. Use regular files. Directory paths must stay inside the workspace. Downloads reject symbolic links and files with multiple hard links. Both calls use normal Sandbox guest admission and accept request cancellation.
 
 ```ts
 await sandbox.files.upload("input.bin", Uint8Array.of(0, 255, 128));
 const connected = await client.connect(sandbox.id);
 const bytes = await connected.files.download("input.bin");
 ```
+
+### Stream files
+
+Use a recent development or desktop Sandbox. Existing Sandboxes keep their original image. If streaming fails with `transfer_unavailable` and gRPC code 12, create a Sandbox from an updated image or use the in-memory methods for small files.
+
+Use `uploadStream` with a Node.js readable or any async iterable of byte arrays. Pass the exact file size in bytes. The SDK closes a Node.js readable when the upload completes or fails. The SDK splits large chunks for you. The Sandbox replaces the destination atomically after the source ends with the expected byte count.
+
+```ts
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdtemp, rename, rm, stat } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
+
+const { size } = await stat("input.zip");
+await sandbox.files.uploadStream("input.zip", createReadStream("input.zip"), {
+  size,
+});
+
+const download = sandbox.files.downloadStream("input.zip", { maxBytes: size });
+const temp = await mkdtemp("./download-");
+const partial = `${temp}/copy.zip`;
+try {
+  await pipeline(download, createWriteStream(partial));
+  await rename(partial, "copy.zip");
+} finally {
+  await rm(temp, { recursive: true, force: true });
+}
+```
+
+`downloadStream` starts when you read it. Use `for await` or `pipeline` and wait for completion before using the result. A transfer can still fail after the last byte. Set `maxBytes` to reject larger files up front. Zero permits only an empty file. Exiting the loop early cancels the download.
+
+Both methods accept `signal` and `timeoutMs`. The SDK defaults to a two-minute timeout including authentication and guest admission. A larger `timeoutMs` allows more time for startup. The server still limits each transfer to two minutes after guest admission, or less if the Sandbox expires sooner. A 1 GiB file needs sustained throughput above 8.5 MiB/s to finish in time. Concurrent downloads share bandwidth. If you see `transfer_timeout`, try a smaller file or fewer simultaneous transfers. Increasing `timeoutMs` cannot extend the server limit.
+
+A lost upload response leaves the result uncertain. Check the destination before retrying. The SDK never replays an upload.
 
 ## Interactive terminals
 

@@ -82,6 +82,7 @@ export function files(transport: SandboxTransport, sandboxId: string) {
     return result.content;
   }
   return {
+    ...transport.fileStreams(sandboxId),
     upload,
     download,
     async writeText(

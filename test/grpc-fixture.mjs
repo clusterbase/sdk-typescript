@@ -56,8 +56,12 @@ export async function server(t, handlers = {}) {
   for (const [key, method] of Object.entries(SandboxService.method)) {
     definition[key] = {
       path: `/${SandboxService.typeName}/${method.name}`,
-      requestStream: method.methodKind === "bidi_streaming",
-      responseStream: method.methodKind === "bidi_streaming",
+      requestStream:
+        method.methodKind === "bidi_streaming" ||
+        method.methodKind === "client_streaming",
+      responseStream:
+        method.methodKind === "bidi_streaming" ||
+        method.methodKind === "server_streaming",
       requestSerialize: (value) =>
         Buffer.from(toBinary(method.input, create(method.input, value))),
       requestDeserialize: (bytes) => fromBinary(method.input, bytes),

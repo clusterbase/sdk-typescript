@@ -39,3 +39,7 @@ export type {
   TerminalSize,
   TerminalOptions,
 } from "./sandbox/terminal.js";
+export type {
+  UploadStreamOptions,
+  DownloadStreamOptions,
+} from "./transport/files.js";

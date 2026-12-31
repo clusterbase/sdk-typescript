@@ -43,6 +43,20 @@ This creates a billable sandbox and requests deletion on exit. A single-organiza
 
 The [runnable lifecycle example](examples/lifecycle.mjs) performs this round trip and checks the command result.
 
+## Stream a file into a sandbox
+
+```ts
+import { createReadStream } from "node:fs";
+import { stat } from "node:fs/promises";
+
+const { size } = await stat("data.csv");
+await sandbox.files.uploadStream("data.csv", createReadStream("data.csv"), {
+  size,
+});
+```
+
+For downloads, use [`sandbox.files.downloadStream()`](docs/sandbox.md#stream-files) with a Node.js pipeline or a `for await` loop. Each transfer must finish within two minutes of guest admission. For larger files, check throughput on your connection first.
+
 ## Capture a desktop and send input
 
 The [desktop example](https://github.com/clusterbase/sdk-typescript/tree/main/examples/desktop) creates a billable graphical sandbox, saves a screenshot through a view grant, sends Escape under a control lease, releases control, and requests deletion. Use `sandbox.desktop.view()` to watch the screen and `sandbox.desktop.acquireControl()` to request input access. The returned lease exposes `renew()` and `release()`.

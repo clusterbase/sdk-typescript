@@ -47,6 +47,8 @@ service SandboxService {
   rpc ListSandboxFiles(ListSandboxFilesRequest) returns (ListSandboxFilesResponse);
   rpc DownloadSandboxFile(DownloadSandboxFileRequest) returns (DownloadSandboxFileResponse);
   rpc UploadSandboxFile(UploadSandboxFileRequest) returns (UploadSandboxFileResponse);
+  rpc StreamSandboxFileUpload(stream StreamSandboxFileUploadRequest) returns (StreamSandboxFileUploadResponse);
+  rpc StreamSandboxFileDownload(StreamSandboxFileDownloadRequest) returns (stream StreamSandboxFileDownloadResponse);
   rpc ReadSandboxFile(ReadSandboxFileRequest) returns (ReadSandboxFileResponse);
   rpc CreateSandboxPortAccess(CreateSandboxPortAccessRequest) returns (CreateSandboxPortAccessResponse);
   rpc AcquireSandboxControl(AcquireSandboxControlRequest) returns (AcquireSandboxControlResponse);
@@ -443,6 +445,41 @@ message DownloadSandboxFileRequest {
 }
 message DownloadSandboxFileResponse {
   bytes content = 1;
+}
+
+// One header, zero or more nonempty data frames of at most 64 KiB, then
+// commit and clean EOF. Require size even for empty files. Atomically replace
+// the workspace-relative file only if the byte count matches. A lost response
+// leaves the outcome unknown. Never replay the upload automatically.
+message StreamSandboxFileUploadRequest {
+  message Header {
+    string sandbox_id = 1;
+    string path = 2;
+    optional uint64 size = 3;
+  }
+  message Commit {}
+  oneof frame {
+    Header header = 1;
+    bytes data = 2;
+    Commit commit = 3;
+  }
+}
+message StreamSandboxFileUploadResponse {}
+
+message StreamSandboxFileDownloadRequest {
+  string sandbox_id = 1;
+  string path = 2;
+  // Reject larger files before sending data. Zero permits only an empty file.
+  optional uint64 max_bytes = 3;
+}
+
+// One size frame followed by nonempty data frames of at most 64 KiB.
+// Accept only the declared number of bytes and a final OK status.
+message StreamSandboxFileDownloadResponse {
+  oneof frame {
+    uint64 size = 1;
+    bytes data = 2;
+  }
 }
 
 message SandboxPtySize {

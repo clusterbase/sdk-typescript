@@ -1,5 +1,7 @@
 // Explicit staging-only qualification of the packaged lifecycle surface.
 import assert from "node:assert/strict";
+import { Readable } from "node:stream";
+import { buffer } from "node:stream/consumers";
 import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { testClient } from "./client.mjs";
@@ -136,6 +138,18 @@ try {
   assert.deepEqual(
     Buffer.from(await reconnected.files.download("roundtrip.bin")),
     Buffer.from(bytes),
+  );
+  const large = Buffer.concat([bytes, bytes, Buffer.of(42)]);
+  await sandbox.files.uploadStream("stream.bin", Readable.from([large]), {
+    size: large.length,
+  });
+  assert.deepEqual(
+    await buffer(
+      reconnected.files.downloadStream("stream.bin", {
+        maxBytes: large.length,
+      }),
+    ),
+    large,
   );
   await reconnected.files.upload("roundtrip.bin", new Uint8Array());
   assert.equal(

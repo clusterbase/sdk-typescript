@@ -1,3 +1,4 @@
+import { fileStreams } from "./files.js";
 import { withKeepalive } from "./keepalive.cjs";
 import { openTerminal } from "./terminal.js";
 import { Client, credentials, Metadata } from "@grpc/grpc-js";
@@ -94,6 +95,12 @@ export class SandboxTransport {
     const metadata = new Metadata();
     metadata.set("authorization", `Bearer ${token}`);
     return metadata;
+  }
+
+  fileStreams(sandboxId: string) {
+    return fileStreams(this.#client, sandboxId, this.#closed.signal, (signal) =>
+      this.#metadata(signal, { sandboxId, outcome: "not_sent" }),
+    );
   }
 
   terminal(
