@@ -50,7 +50,7 @@ Use `client.getByKey(job.id)` to inspect the sandbox without creating one. A loo
 
 ## Commands and files
 
-`commands.run(program, args?, options?)` runs an executable with literal arguments. Use a shell explicitly for redirection or pipelines. The result includes stdout, stderr, exitCode, timedOut, error, and duration. The current guest merges stderr into stdout. A nonzero exit is a result. Request cancellation or expiry after dispatch can leave the command running. Execution is never replayed. Set `timeoutSeconds` for the guest command and `timeoutMs` for the whole request (default 10 seconds).
+`commands.run(program, args?, options?)` runs an executable with literal arguments. Commands on a running sandbox can execute concurrently. Await a command before starting another that depends on its results. Use a shell explicitly for redirection or pipelines. The result includes stdout, stderr, exitCode, timedOut, error, and duration. The current guest merges stderr into stdout. A nonzero exit is a result. Request cancellation or expiry after dispatch can leave the command running. Execution is never replayed. Set `timeoutSeconds` for the guest command and `timeoutMs` for the whole request (default 10 seconds).
 
 `files.list(path)` returns entries with names, paths, kinds and bigint byte sizes. `files.read(path)` returns a UTF-8 workspace preview with content and total byte size. Both operations report truncation. Check it before treating a result as complete. Reading or listing workspace files can wake a paused guest through the normal billing check or refresh a running guest’s idle timer. A lost response leaves those effects uncertain.
 
