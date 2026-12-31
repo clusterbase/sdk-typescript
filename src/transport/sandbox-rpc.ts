@@ -1,5 +1,5 @@
 import { fileStreams } from "./files.js";
-import { withKeepalive } from "./keepalive.cjs";
+import { createClient } from "./client.mjs";
 import { openTerminal } from "./terminal.js";
 import { Client, credentials, Metadata } from "@grpc/grpc-js";
 import { rpcError } from "./rpc-error.js";
@@ -54,18 +54,12 @@ export class SandboxTransport {
     this.#token = options.token;
     const port =
       endpoint.port || (endpoint.protocol === "http:" ? "80" : "443");
-    this.#client = new Client(
+    this.#client = createClient(
+      Client,
       `${endpoint.hostname}:${port}`,
       endpoint.protocol === "https:"
         ? credentials.createSsl()
         : credentials.createInsecure(),
-      withKeepalive({
-        "grpc.enable_retries": 0,
-        "grpc.service_config_disable_resolution": 1,
-        "grpc.enable_http_proxy": 0,
-        "grpc.max_receive_message_length": 4 * 1024 * 1024,
-        "grpc.max_send_message_length": 4 * 1024 * 1024,
-      }),
     );
   }
 
