@@ -52,20 +52,22 @@ From the repository root at the committed release revision, install the locked d
 
 ```sh
 npm ci --ignore-scripts
+version=$(node -p "require('./package.json').version")
+archive="./clusterbase-sdk-$version.tgz"
 npm pack
-npm run check:tarball -- ./clusterbase-sdk-0.7.0.tgz
+npm run check:tarball -- "$archive"
 ```
 
-Packing runs the SDK gate. The tarball check installs the archive in a temporary consumer project and imports the public API. Use the version from `package.json` in the filename.
+Packing runs the SDK gate. The tarball check installs the archive in a temporary consumer project and imports the public API.
 
 Before publishing, qualify the production quickstart with the release artifact, including create, command execution, file access, reconnect, and observed deletion. Using the authorized public npm publisher for the `@clusterbase` scope, publish the same tested archive and verify installation from a fresh consumer project:
 
 ```sh
-npm publish ./clusterbase-sdk-0.7.0.tgz --access public --registry=https://registry.npmjs.org/
+npm publish "$archive" --access public --registry=https://registry.npmjs.org/
 consumer=$(mktemp -d)
 cd "$consumer"
 npm init -y
-npm install --save-exact @clusterbase/sdk@0.7.0
+npm install --save-exact "@clusterbase/sdk@$version"
 node --input-type=module -e 'import { SandboxClient } from "@clusterbase/sdk"; new SandboxClient({ token: "install-test" }).close();'
 ```
 

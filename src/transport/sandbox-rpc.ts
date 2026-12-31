@@ -60,6 +60,7 @@ export class SandboxTransport {
       endpoint.protocol === "https:"
         ? credentials.createSsl()
         : credentials.createInsecure(),
+      { "grpc-node.flow_control_window": 4 * 1024 * 1024 },
     );
   }
 

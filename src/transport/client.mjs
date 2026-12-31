@@ -6,12 +6,14 @@ import { withKeepalive } from "./keepalive.cjs";
  * @param {new (address: string, credentials: import("@grpc/grpc-js").ChannelCredentials, options: import("@grpc/grpc-js").ClientOptions) => T} Client
  * @param {string} address
  * @param {import("@grpc/grpc-js").ChannelCredentials} credentials
+ * @param {import("@grpc/grpc-js").ClientOptions} [options]
  */
-export function createClient(Client, address, credentials) {
+export function createClient(Client, address, credentials, options) {
   return new Client(
     address,
     credentials,
     withKeepalive({
+      ...options,
       "grpc.enable_retries": 0,
       "grpc.service_config_disable_resolution": 1,
       "grpc.enable_http_proxy": 0,
