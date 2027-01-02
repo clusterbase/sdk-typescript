@@ -127,7 +127,24 @@ Terminal operations can wake a guest and resume billing. Start and attach accept
 
 ## Desktop access
 
-Use a sandbox created from the `desktop` system template. A view grant lets a VNC client read the screen. A control lease also lets it send keyboard and pointer input.
+Create a Sandbox with `template: { system: "desktop" }` and await `sandbox.waitUntilRunning()`. The desktop helpers require Node.js 22.12 or later. A normal SDK install includes their dependencies. If automation fails with `desktop_unavailable` after omitting optional dependencies, reinstall with `npm install --include=optional @clusterbase/sdk` to enable automation.
+
+See the [desktop example](../examples/desktop.mjs) for a complete session. Each call to `size()` or `screenshot()` uses a fresh view grant. Screenshots return PNG bytes as a `Uint8Array` and support up to 16,777,216 pixels. The first complete frame can be blank while applications start.
+
+`withControl(callback)` returns the callback result. It renews the exclusive lease while the callback runs and attempts release on every exit. A disconnect or failed renewal stops input. Actions are never replayed. Acquire fresh control explicitly after a conflict.
+
+Await each action before sending another.
+
+- `mouse.move(x, y)` uses zero-based pixel coordinates.
+- `mouse.click(x, y)` sends a left click. Pass `"right"` as the third argument for a right click.
+- `mouse.scroll(x, y, "down")` scrolls one step. Use `"up"` for the other direction.
+- `keyboard.press(...keys)` presses a chord and releases the keys in reverse order. Use printable ASCII keys or names such as Enter, Escape, Shift, Control (Ctrl), Alt and Meta. Interpretation depends on the guest keyboard layout.
+
+Pass `{ signal, timeoutMs }` as the last argument to `size`, `screenshot` or `withControl`. The default budget is 45 seconds for viewing and five minutes for control. Pass the callback’s `signal` to other asynchronous work to stop it when control ends. Release uses a separate deadline. If the callback and release both fail, the callback failure wins.
+
+### Direct VNC access
+
+A view grant lets a VNC client read the screen. A control lease also lets it send keyboard and pointer input.
 
 ```js
 const view = await sandbox.desktop.view();

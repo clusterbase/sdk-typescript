@@ -128,3 +128,20 @@ for (const [name, change] of [
     });
   });
 }
+
+test("desktop automation respects cancellation and client closure before requesting access", async (t) => {
+  const { sandbox, client, requests } = await connected(t, {});
+  await assert.rejects(
+    sandbox.desktop.screenshot({ signal: AbortSignal.abort() }),
+    { code: "cancelled", outcome: "not_sent" },
+  );
+  await assert.rejects(sandbox.desktop.size({ timeoutMs: 0 }), {
+    code: "invalid_options",
+  });
+  client.close();
+  await assert.rejects(
+    sandbox.desktop.withControl(async () => assert.fail()),
+    { code: "client_closed" },
+  );
+  assert.equal(requests.length, 1);
+});

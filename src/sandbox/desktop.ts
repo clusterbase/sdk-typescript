@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { SandboxService } from "../generated/sandbox_pb.js";
 import type { SandboxTransport } from "../transport/sandbox-rpc.js";
 import type { RequestOptions } from "../transport/options.js";
+import { automation } from "./desktop/automation.js";
 import { SandboxError } from "./errors.js";
 
 export interface DesktopOptions extends RequestOptions {
@@ -47,6 +48,11 @@ function expiry(value: string, sandboxId: string): string {
 }
 
 export function desktop(transport: SandboxTransport, sandboxId: string) {
+  const grants = desktopGrants(transport, sandboxId);
+  return { ...grants, ...automation(grants, transport.closed) };
+}
+
+export function desktopGrants(transport: SandboxTransport, sandboxId: string) {
   const methods = SandboxService.method;
   function access(value: DesktopAccess): DesktopAccess {
     const host = /^wss:\/\/sbx-[0-9a-f]{32}\.([a-z.]+)\/?$/.exec(

@@ -59,18 +59,18 @@ For downloads, use [`sandbox.files.downloadStream()`](docs/sandbox.md#stream-fil
 
 ## Capture a desktop and send input
 
-The [desktop example](https://github.com/clusterbase/sdk-typescript/tree/main/examples/desktop) creates a billable graphical sandbox, saves a screenshot through a view grant, sends Escape under a control lease, releases control, and requests deletion. Use `sandbox.desktop.view()` to watch the screen and `sandbox.desktop.acquireControl()` to request input access. The returned lease exposes `renew()` and `release()`.
+Use a running desktop Sandbox with Node.js 22.12 or later. A screenshot only needs view access. The SDK acquires and releases control around your input.
 
-With Node.js 22.12 or later and `CLUSTERBASE_ACCESS_TOKEN` set, run:
+```js
+const png = await sandbox.desktop.screenshot();
 
-```sh
-git clone https://github.com/clusterbase/sdk-typescript.git
-cd sdk-typescript/examples/desktop
-npm ci --ignore-scripts
-npm start
+await sandbox.desktop.withControl(async ({ mouse, keyboard }) => {
+  await mouse.click(320, 180);
+  await keyboard.press("Enter");
+});
 ```
 
-The example writes `desktop.png` in the current directory. Move an existing screenshot before running it again. Set `CLUSTERBASE_ORGANIZATION_ID` if your account belongs to multiple organizations.
+The [desktop example](https://github.com/clusterbase/sdk-typescript/blob/main/examples/desktop.mjs) creates a billable desktop, writes `desktop.png` without overwriting an existing file, sends Escape and requests deletion. Run it from your project with `node node_modules/@clusterbase/sdk/examples/desktop.mjs`. See [desktop access](docs/sandbox.md#desktop-access) for timeouts, key combinations and direct VNC access.
 
 ## Learn more
 

@@ -1,6 +1,5 @@
 import { SandboxClient } from "@clusterbase/sdk";
-import { keysyms } from "rfb2";
-import { refreshScreen, saveScreenshot, withScreen } from "./screen.mjs";
+import { writeFile } from "node:fs/promises";
 
 const token = process.env.CLUSTERBASE_ACCESS_TOKEN;
 if (!token) throw new Error("Set CLUSTERBASE_ACCESS_TOKEN");
@@ -17,21 +16,14 @@ try {
   });
   console.log("Created", sandbox.id);
   await sandbox.waitUntilRunning();
-  const view = await sandbox.desktop.view({ ttlSeconds: 90 });
-  await withScreen(view, saveScreenshot);
+  await writeFile("desktop.png", await sandbox.desktop.screenshot(), {
+    flag: "wx",
+    mode: 0o600,
+  });
   console.log("Saved desktop.png");
-
-  const control = await sandbox.desktop.acquireControl({ ttlSeconds: 90 });
-  try {
-    await withScreen(control, async (screen) => {
-      screen.keyEvent(keysyms.Escape, true);
-      screen.keyEvent(keysyms.Escape, false);
-      // Wait for a framebuffer response after sending the input.
-      await refreshScreen(screen);
-    });
-  } finally {
-    await control.release();
-  }
+  await sandbox.desktop.withControl(async ({ keyboard }) => {
+    await keyboard.press("Escape");
+  });
 } finally {
   try {
     if (sandbox)

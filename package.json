@@ -1,6 +1,6 @@
 {
   "name": "@clusterbase/sdk",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -17,6 +17,7 @@
     "dist",
     "docs/sandbox.md",
     "examples/lifecycle.mjs",
+    "examples/desktop.mjs",
     "README.md"
   ],
   "sideEffects": false,
@@ -31,12 +32,15 @@
     "test": "npm run build && node --test --test-timeout=10000 test/*.test.mjs",
     "generate": "node scripts/generate.mjs",
     "check": "npm run check:schema && node scripts/generate.mjs --check && prettier --check src test scripts examples docs CONTRIBUTING.md README.md package.json tsconfig.json && npm test && node scripts/check-package.mjs",
-    "test:staging": "npm run build && node test/staging.mjs"
+    "test:staging": "npm run build && node test/staging.mjs",
+    "test:desktop:staging": "npm run build && node test/desktop-staging.mjs"
   },
   "devDependencies": {
     "@bufbuild/buf": "1.75.0",
     "@bufbuild/protoc-gen-es": "2.14.0",
     "@types/node": "22.20.5",
+    "@types/pngjs": "6.0.5",
+    "@types/ws": "8.18.2",
     "google-proto-files": "6.1.0",
     "prettier": "3.6.2",
     "typescript": "5.9.3"
@@ -48,5 +52,10 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/clusterbase/sdk-typescript.git"
+  },
+  "optionalDependencies": {
+    "pngjs": "7.0.0",
+    "rfb2": "1.1.0",
+    "ws": "8.23.4"
   }
 }

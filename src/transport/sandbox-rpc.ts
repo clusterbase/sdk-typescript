@@ -64,6 +64,10 @@ export class SandboxTransport {
     );
   }
 
+  get closed(): AbortSignal {
+    return this.#closed.signal;
+  }
+
   close(): void {
     this.#closed.abort();
     this.#client.close();

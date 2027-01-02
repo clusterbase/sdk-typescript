@@ -27,6 +27,7 @@ export type {
   LaunchResult,
 } from "./sandbox/types.js";
 export type { CommandOptions } from "./sandbox/guest.js";
+export type { DesktopControl } from "./sandbox/desktop/automation.js";
 export { DesktopLeaseConflictError } from "./sandbox/errors.js";
 export type {
   DesktopOptions,

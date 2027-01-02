@@ -10,6 +10,7 @@ const files = packed.files.map((file) => file.path);
 const publicFiles = [
   "docs/sandbox.md",
   "examples/lifecycle.mjs",
+  "examples/desktop.mjs",
   "README.md",
   "package.json",
 ];

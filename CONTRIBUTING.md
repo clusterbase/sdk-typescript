@@ -4,47 +4,20 @@ Open issues and pull requests in this public repository. Maintainers integrate a
 
 ## Development and qualification
 
-```sh
-npm ci --ignore-scripts
-npm run check
-```
+Run `npm ci --ignore-scripts` and `npm run check`. Local tests use real gRPC and WebSocket servers to exercise authentication, deadlines, cancellation and cleanup.
 
-The vendored Sandbox schema tracks a tagged release of [clusterbase-proto](https://github.com/clusterbase/clusterbase-proto). To update, copy the released file into `schema/`, set the release tag in `scripts/check-schema.mjs`, and run:
+The Sandbox schema tracks a tagged [clusterbase-proto](https://github.com/clusterbase/clusterbase-proto) release. Copy the released file into `schema/`, update the tag in `scripts/check-schema.mjs`, then run `npm run check:schema`, `npm run generate`, `npm run check` and the staging gate.
 
-```sh
-npm run check:schema
-npm run generate
-npm run check
-npm run test:staging
-```
+Both staging tests target `api.staging.clusterbase.dev`, create a temporary Sandbox and verify deletion. Set `E2E_STAGING_AUTH_TOKEN` and optionally `E2E_ORG_ID`.
 
-The staging gate uses the logged-in CCP staging context or
-`E2E_STAGING_AUTH_TOKEN` and optional `E2E_ORG_ID`. It only targets
-`api.staging.clusterbase.dev`, creates a short-lived Sandbox, discards
-the initial reply and recovers it from another client. It checks concurrent
-retries, execution, files and authentication, then observes deletion.
-It does not deploy services. Local tests use a real native gRPC server and cover
-deadlines, cancellation, identity, errors, and no replay/fallback.
+- `npm run test:staging` also accepts a logged-in CCP staging session. It tests recovery after a lost create reply, concurrent retries, execution, files and authentication.
+- `npm run test:desktop:staging` verifies screenshots, input across lease expiry, cancellation and reacquisition.
 
 ## Source organization
 
-One package contains the implemented service capabilities:
+Export public APIs from `src/index.ts`. Keep Sandbox operations in `src/sandbox/`, request deadlines and gRPC adapters in `src/transport/`, and generated bindings in `src/generated/`.
 
-```text
-src/
-  index.ts                 # Public package exports
-  sandbox/                 # Client, handle, observations, errors and models
-  transport/               # Request options, deadlines and Sandbox gRPC adapter
-  generated/               # Canonical protobuf bindings
-```
-
-Consumers import `SandboxClient` and its types from `@clusterbase/sdk`.
-New service capabilities, such as templates, belong beside `sandbox/` when
-implemented. Execution and file operations backed by envd belong on the Sandbox
-capability through supported authenticated APIs. A direct envd client would need
-its own supported public service contract. Transport currently includes the
-concrete Sandbox adapter; generalize only when another implemented client needs
-shared behavior.
+Add new services beside `sandbox/` as needed. Keep execution and files on the authenticated Sandbox API. Direct envd access would require a separate public contract.
 
 ## Release
 
